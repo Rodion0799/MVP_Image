@@ -12,3 +12,6 @@ git clone https://github.com/Rodion0799/MVP_Image.git <where to save>
 - Install the [Live Server](https://github.com/ritwickdey/vscode-live-server) extension; you can also install it via Visual Studio Code.
 - Unzip the archive with the project into a folder that is convenient for you.
 - Run it using Visual Studio Code with the Live Stream plugin.
+<details>
+<img src="screenshots/guide_start_server.png" alt="guide-server-start" width="500">
+</details>
