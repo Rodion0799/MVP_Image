@@ -1,4 +1,3 @@
-// ----- INVITE PEOPLE -----
 function openInviteTo(userId){
     const mine=myProjects().filter(p=>projStatus(p)==='open');
     if(!mine.length){toast('Сначала создайте проект с открытым набором');return}

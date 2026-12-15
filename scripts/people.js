@@ -50,5 +50,5 @@ function openResume(userId){
         <div class="resume-section"><div class="app-block-label">Навыки</div><div class="tags">${(u.skills||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')||'—'}</div></div>
         <div class="resume-section"><div class="app-block-label">Интересы</div><div class="tags">${(u.interests||[]).map(s=>`<span class="tag tag-interest">${esc(s)}</span>`).join('')||'—'}</div></div>
         <div class="resume-section"><div class="app-block-label">Достижения</div>${(u.achievements||[]).length?`<ul class="resume-list">${u.achievements.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:'—'}</div>
-    </div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Закрыть</button><button class="btn btn-primary" onclick="closeModal();openDirectChat('${u.id}')">Написать сообщение</button></div>`);
+    </div><div class="modal-footer"><button class="btn btn-primary" onclick="closeModal();openDirectChat('${u.id}')">Написать сообщение</button><button class="btn btn-secondary" onclick="closeModal()">Закрыть</button></div>`);
 }
