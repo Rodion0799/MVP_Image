@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>it.Team — IT.Москва</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--rail:#1E1F22;--sidebar:#2B2D31;--main:#313338;--panel:#232428;--embed:#2B2D31;--input:#1E1F22;--hover:#35373C;--selected:#404249;--blurple:#5865F2;--blurple-hover:#4752C4;--green:#23A55A;--yellow:#F0B232;--red:#DA373C;--fuchsia:#EB459E;--text:#DBDEE1;--text-strong:#F2F3F5;--text-muted:#949BA4;--text-faint:#80848E;--border:#26272C;--border-light:#3F4147;--btn-gray:#4E5058;--btn-gray-hover:#6D6F78;--it-blue:#5B8DEF}
+    html{scroll-behavior:smooth}
+    body{font-family:"gg sans","Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;background:var(--main);color:var(--text);font-size:15px;line-height:1.45;min-height:100vh;overflow-x:hidden;overflow-y:auto}
+    body.modal-open{overflow:hidden}
+    .hidden{display:none!important}
+    .goo-defs{position:absolute;width:0;height:0;pointer-events:none}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+    @keyframes cardIn{0%{opacity:0;transform:translateY(26px) scale(.96)}60%{opacity:1;transform:translateY(-4px) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes blob{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.15)}66%{transform:translate(-30px,25px) scale(.9)}}
+    @keyframes fieldIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes shine{0%{left:-60%}100%{left:130%}}
+    @keyframes aura{0%,100%{box-shadow:0 10px 24px -10px var(--glow)}50%{box-shadow:0 18px 42px -8px var(--glow)}}
+    ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:var(--sidebar)}::-webkit-scrollbar-thumb{background:#1A1B1E;border-radius:4px}
+
+    /* ===== КНОПКИ + VENOM HOVER ===== */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:6px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;text-decoration:none;color:#fff;position:relative;overflow:hidden;--mx:50%;--my:50%;--venom:#8A94FF;--glow:rgba(88,101,242,.75);transition:background .15s,transform .2s cubic-bezier(.2,.9,.3,1.5),box-shadow .28s}
+    .btn-label{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+    .btn::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(110px circle at var(--mx) var(--my),rgba(255,255,255,.22),transparent 65%);opacity:0;transition:opacity .25s}
+    .btn:hover::before{opacity:1}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px var(--glow),0 4px 12px -6px rgba(0,0,0,.6)}
+    .btn:active{transform:translateY(0) scale(.98)}
+    .venom{position:absolute;inset:0;z-index:0;pointer-events:none;filter:url(#gooFilter);visibility:hidden;opacity:0;transition:opacity .2s}
+    .btn:hover .venom{visibility:visible;opacity:1}
+    .venom::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-24px;height:28px;border-radius:50%;background:var(--venom);transition:bottom .42s cubic-bezier(.2,.9,.3,1.5)}
+    .btn:hover .venom::after{bottom:-13px}
+    .venom i{position:absolute;bottom:-22px;border-radius:50%;background:var(--venom);transition:bottom .5s cubic-bezier(.2,.9,.3,1.7)}
+    .venom i:nth-child(1){left:10%;width:12px;height:12px;transition-delay:.02s}
+    .venom i:nth-child(2){left:30%;width:18px;height:18px;transition-delay:.07s}
+    .venom i:nth-child(3){left:50%;width:11px;height:11px;transition-delay:0s}
+    .venom i:nth-child(4){left:69%;width:16px;height:16px;transition-delay:.1s}
+    .venom i:nth-child(5){left:87%;width:12px;height:12px;transition-delay:.04s}
+    .btn:hover .venom i:nth-child(1){bottom:3px}
+    .btn:hover .venom i:nth-child(2){bottom:11px}
+    .btn:hover .venom i:nth-child(3){bottom:1px}
+    .btn:hover .venom i:nth-child(4){bottom:8px}
+    .btn:hover .venom i:nth-child(5){bottom:4px}
+    .btn-primary{background:var(--blurple);--venom:#8A94FF;--glow:rgba(88,101,242,.8)}.btn-primary:hover{background:var(--blurple-hover)}
+    .btn-secondary{background:var(--btn-gray);--venom:#7E818B;--glow:rgba(120,124,136,.6)}.btn-secondary:hover{background:var(--btn-gray-hover)}
+    .btn-green{background:var(--green);--venom:#41D183;--glow:rgba(35,165,90,.75)}.btn-green:hover{background:#1A6334}
+    .btn-danger{background:var(--red);--venom:#FF6166;--glow:rgba(218,55,60,.75)}.btn-danger:hover{background:#A12828}
+    .btn-outline{background:transparent;border:1px solid var(--btn-gray);color:var(--text);--venom:#5A5D66;--glow:rgba(88,101,242,.4)}.btn-outline:hover{background:var(--hover)}
+    .btn-sm{padding:5px 12px;font-size:13px}.btn-block{width:100%}
+    .btn:disabled{opacity:.5;cursor:default}
+    .btn:disabled:hover{transform:none;box-shadow:none}
+    .btn:disabled:hover::before{opacity:0}
+    .btn:disabled:hover .venom{visibility:hidden;opacity:0}
+    .btn-primary.btn-block::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);opacity:0}
+    .btn-primary.btn-block:hover::after{opacity:1;animation:shine 1.1s ease}
+    .auth-card .btn-primary:hover{animation:aura 1.8s ease-in-out infinite}
+
+    .link-btn{background:none;border:none;color:var(--blurple);cursor:pointer;font-size:13px;font-family:inherit;padding:0;font-weight:600}.link-btn:hover{text-decoration:underline}
+    .icon-btn{background:none;border:none;color:var(--text-muted);cursor:pointer;padding:6px;border-radius:4px;display:flex;align-items:center;position:relative;transition:background .15s,color .15s,transform .15s}.icon-btn:hover{background:var(--hover);color:var(--text);transform:translateY(-1px)}
+
+    .field{margin-bottom:16px}.field label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:var(--text-muted);margin-bottom:6px}
+    .field .hint{font-size:12px;color:var(--text-faint);margin-top:5px}
+    .input,.select,.textarea{width:100%;background:var(--input);border:1px solid var(--input);color:var(--text);border-radius:4px;padding:10px 12px;font-size:14px;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
+    .input:focus,.select:focus,.textarea:focus{border-color:var(--blurple);box-shadow:0 0 0 3px rgba(88,101,242,.18)}
+    .input::placeholder,.textarea::placeholder{color:var(--text-faint)}
+    .input[readonly]{color:var(--text-muted)}.textarea{resize:vertical;min-height:80px}.select option{background:var(--input);color:var(--text)}
+    .field-row{display:flex;gap:12px}.field-row .field{flex:1}.field-narrow{max-width:110px}
+    .radio-row{display:flex;gap:10px}
+    .radio-card{flex:1;background:var(--input);border:1px solid var(--input);border-radius:4px;padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text);transition:border-color .15s,transform .15s}
+    .radio-card:hover{transform:translateY(-1px)}
+    .radio-card input{accent-color:var(--blurple)}.radio-card:has(input:checked){border-color:var(--blurple)}
+
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{display:inline-flex;align-items:center;gap:6px;background:#393A41;color:var(--text);border-radius:4px;padding:3px 9px;font-size:12px;font-weight:500}
+    .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blurple);flex-shrink:0}
+    .tag-interest::before{background:var(--green)}
+    .tag-stack::before{background:var(--yellow)}
+    .badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+    .b-open,.b-accepted{background:var(--green);color:#fff}.b-full,.b-pending{background:var(--yellow);color:#1E1F22}
+    .b-closed,.b-rejected,.b-declined{background:var(--btn-gray);color:var(--text)}
+    .b-type{background:var(--blurple);color:#fff}.b-owner{background:var(--fuchsia);color:#fff}
+    .b-student{background:var(--blurple);color:#fff}.b-teacher{background:var(--green);color:#fff}.b-campus{background:#393A41;color:var(--text)}
+    .b-invited{background:var(--blurple);color:#fff}
+
+    /* ===== ЛОГОТИП IT.МОСКВА ===== */
+    .it-mark{display:inline-flex;align-items:baseline;font-weight:800;line-height:1;letter-spacing:.4px;white-space:nowrap}
+    .it-mark .a{color:var(--it-blue);font-style:italic}
+    .it-mark .b{color:#fff}
+    .brand-chip{display:inline-flex;align-items:center;background:#111214;border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:10px 18px;margin-top:14px;box-shadow:0 10px 28px rgba(0,0,0,.35);animation:fadeUp .6s ease both;animation-delay:.15s}
+    .brand-chip .it-mark{font-size:16px}
+    .server-icon.logo-tile{background:#111214}
+    .server-icon.logo-tile:hover{background:var(--blurple)}
+    .server-icon.logo-tile:hover .a{color:#fff}
+    .server-header .it-mark{font-size:14px}
+
+    .avatar{position:relative;width:40px;height:40px;border-radius:50%;background:var(--blurple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+    .avatar .dot{position:absolute;bottom:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:var(--green);border:3px solid var(--main)}
+    .avatar-stack{display:flex;align-items:center}.avatar-stack .avatar{width:30px;height:30px;font-size:11px;margin-left:-8px;border:2px solid var(--embed)}.avatar-stack .avatar:first-child{margin-left:0}.avatar-stack .avatar .dot{display:none}
+
+    /* AUTH */
+    .auth-screen{min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:40px 16px;background:linear-gradient(160deg,#5865F2 0%,#404EED 45%,#1E1F22 100%);position:relative;overflow:hidden}
+    .auth-screen::before,.auth-screen::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:blob 14s ease-in-out infinite}
+    .auth-screen::before{width:340px;height:340px;background:#7984ff;top:-80px;left:-60px}
+    .auth-screen::after{width:300px;height:300px;background:#23A55A;bottom:-90px;right:-70px;animation-delay:-6s}
+    .auth-wrap{width:100%;max-width:480px;position:relative;z-index:1}
+    .monkey-wrap{display:flex;justify-content:center;margin-bottom:6px;animation:bob 3.4s ease-in-out infinite}
+    .auth-brand{text-align:center;margin-bottom:18px;animation:fadeUp .5s ease}
+    .auth-logo{font-size:30px;font-weight:800;color:#fff;letter-spacing:-.3px}
+    .auth-logo .a{color:#C7D2FF}
+    .auth-tag{color:rgba(255,255,255,.85);font-size:14px;margin-top:6px}
+    .auth-card{background:var(--main);border-radius:12px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.45);animation:cardIn .6s cubic-bezier(.2,.9,.3,1.2)}
+    .auth-tabs{display:flex;gap:8px;margin-bottom:22px}
+    .auth-tab{flex:1;background:var(--btn-gray);border:none;color:var(--text);padding:10px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .2s,transform .18s,box-shadow .25s}
+    .auth-tab:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(0,0,0,.9)}
+    .auth-tab.active{background:var(--blurple);color:#fff}
+    .auth-tab.active:hover{box-shadow:0 12px 26px -12px rgba(88,101,242,.9)}
+    #loginForm .field,#registerForm .field{animation:fieldIn .4s ease both}
+    #loginForm .field:nth-child(2){animation-delay:.06s}#loginForm .field:nth-child(3){animation-delay:.12s}
+
+    .app{display:none;min-height:100vh}.app.active{display:grid;grid-template-columns:72px 240px 1fr;align-items:start;min-height:100vh;animation:fadeIn .3s ease}
+    .server-rail{background:var(--rail);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:8px;position:sticky;top:0;height:100vh;align-self:start}
+    .server-icon{width:48px;height:48px;border-radius:50%;background:var(--main);color:var(--text);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;cursor:pointer;transition:border-radius .2s,background .2s,color .2s;position:relative}
+    .server-icon:hover{border-radius:16px;background:var(--blurple);color:#fff}.server-icon.active{border-radius:16px;background:var(--blurple);color:#fff}
+    .server-icon.active::before{content:"";position:absolute;left:-12px;width:4px;height:40px;background:#fff;border-radius:0 4px 4px 0}
+    .rail-sep{width:32px;height:2px;background:var(--hover);border-radius:1px}.rail-spacer{flex:1}
+    .sidebar{background:var(--sidebar);display:flex;flex-direction:column;min-width:0;position:sticky;top:0;height:100vh;align-self:start}
+    .server-header{height:48px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);cursor:pointer;font-weight:600;color:var(--text-strong);gap:8px;flex-shrink:0}
+    .server-header:hover{background:var(--hover)}.server-header .sname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+    .channels{flex:1;overflow-y:auto;padding:12px 8px}
+    .cat{font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--text-muted);padding:8px 8px 4px;text-transform:uppercase}
+    .channel{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;color:var(--text-muted);cursor:pointer;font-weight:500;margin-bottom:2px;font-size:14px}
+    .channel:hover{background:var(--hover);color:var(--text)}.channel.active{background:var(--selected);color:#fff}
+    .channel .hash{color:var(--text-faint);font-weight:600;font-size:16px}.channel.active .hash{color:var(--text)}
+    .channel .ch-count{margin-left:auto;font-size:11px;color:var(--text-faint);font-weight:600}
+    .channel .badge{margin-left:auto;background:var(--red);color:#fff;border-radius:8px;font-size:11px;padding:1px 7px}
+    .user-panel{background:var(--panel);padding:8px;display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .user-panel .avatar{width:36px;height:36px;font-size:13px}.user-panel .avatar .dot{border-color:var(--panel)}
+    .user-meta{flex:1;min-width:0;line-height:1.2}.user-meta .n{font-size:13px;font-weight:700;color:var(--text-strong);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.user-meta .r{font-size:11px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .main-area{background:var(--main);display:flex;flex-direction:column;min-width:0;min-height:100vh}
+    .channel-header{height:48px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--border);flex-shrink:0;position:sticky;top:0;z-index:20;background:var(--main)}
+    .channel-header .hash{color:var(--text-faint);font-size:22px;font-weight:600}.channel-header .name{font-weight:700;color:var(--text-strong);font-size:16px}
+    .channel-header .topic{color:var(--text-muted);font-size:13px;border-left:1px solid var(--border-light);padding-left:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .header-spacer{flex:1}
+    .notif-dot{position:absolute;top:2px;right:2px;background:var(--red);color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:0 5px;min-width:16px;text-align:center}
+    .content{flex:1;padding:20px}
+    .section{display:none}.section.active{display:block;animation:fadeIn .2s ease}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .section-head h2{font-size:20px;color:var(--text-strong)}.section-sub{color:var(--text-muted);font-size:13px;margin-top:2px}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+    .stat{background:var(--embed)
+        ;border-radius:8px;padding:14px 16px;border-left:4px solid var(--blurple)}.stat .v{font-size:22px;font-weight:800;color:var(--text-strong)}.stat .l{font-size:12px;color:var(--text-muted);margin-top:2px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar .input{flex:1;min-width:220px}.toolbar .select{width:auto;min-width:150px;flex:0}
+    .check-label{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--text-muted);cursor:pointer;padding:0 4px}.check-label input{accent-color:var(--blurple)}
+    .chips-title{font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.4px}
+    .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+    .chip{display:inline-flex;align-items:center;gap:6px;background:#393A41;color:var(--text);border:none;border-radius:4px;padding:5px 11px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;transition:background .15s,transform .15s}
+    .chip:hover{transform:translateY(-1px)}
+    .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}.chip:hover{background:var(--selected)}.chip.active{background:var(--blurple);color:#fff}.chip.active::before{background:#fff}
+
+    .person-row{display:flex;gap:14px;padding:12px;border-radius:8px;margin-bottom:4px;transition:background .15s;animation:fadeUp .25s ease}.person-row:hover{background:#2E3035}
+    .person-row .avatar{width:44px;height:44px;font-size:15px;background:var(--btn-gray)}.person-body{flex:1;min-width:0}
+    .person-name{font-size:15px;font-weight:700;color:var(--text-strong);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .person-meta{font-size:13px;color:var(--text-muted);margin:2px 0 6px}
+    .person-about{font-size:13px;color:var(--text-muted);margin-bottom:8px;display:-webkit-box;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .person-side{display:flex;flex-direction:column;justify-content:center;gap:8px;flex-shrink:0}
+
+    .proj-card{background:var(--embed);border-left:4px solid var(--blurple);border-radius:8px;padding:16px;margin-bottom:12px;animation:fadeUp .25s ease}
+    .proj-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+    .proj-title{font-size:16px;font-weight:700;color:var(--text-strong)}.proj-badges{display:flex;gap:6px;flex-wrap:wrap}
+    .proj-author{font-size:13px;color:var(--text-muted);margin-bottom:8px}.proj-desc{font-size:14px;color:var(--text);margin-bottom:14px}
+    .roles-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--text-muted);margin-bottom:8px}
+    .role-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--input);border-radius:6px;margin-bottom:8px;flex-wrap:wrap}
+    .role-info{flex:1;min-width:200px}.role-name{font-size:14px;font-weight:700;color:var(--text-strong);margin-bottom:5px}
+    .role-count{font-size:12px;color:var(--text-muted);white-space:nowrap}.role-count b{color:var(--text-strong)}
+    .team-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}.team-label{font-size:12px;color:var(--text-muted);font-weight:600}
+    .proj-foot{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.proj-date{font-size:12px;color:var(--text-faint);margin-left:auto}
+
+    .subtabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+    .subtab{padding:8px 16px;border-radius:4px;border:none;background:var(--btn-gray);font-size:13px;font-weight:600;color:var(--text);cursor:pointer;font-family:inherit;transition:background .15s,transform .15s}.subtab:hover{transform:translateY(-1px)}.subtab.active{background:var(--blurple);color:#fff}
+    .app-group-title{font-size:13px;font-weight:700;margin:18px 0 10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.3px}
+    .app-card{background:var(--embed);border-left:4px solid var(--blurple);border-radius:8px;padding:16px;margin-bottom:12px;animation:fadeUp .25s ease}
+    .app-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.app-applicant{font-size:15px;font-weight:700;color:var(--text-strong)}
+    .app-role{font-size:13px;color:var(--text-muted)}.app-head .badge{margin-left:auto}
+    .app-letter{font-size:14px;white-space:pre-line;background:var(--input);border-radius:6px;padding:12px 14px;margin-bottom:10px;color:var(--text)}
+    .app-block-label{font-size:11px;font-weight:700;color:var(--text-muted);margin:10px 0 5px;text-transform:uppercase;letter-spacing:.3px}
+    .app-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.app-date{font-size:12px;color:var(--text-faint);margin-top:10px}
+
+    .profile-grid{display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start}
+    .panel{background:var(--embed);border-radius:8px;padding:20px}.panel h3{font-size:15px;margin-bottom:14px;color:var(--text-strong)}
+    .tag-edit{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+    .tag-rm{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:4px;font-size:12px;font-weight:500;background:#393A41;color:var(--text)}
+    .tag-rm button{background:none;border:none;color:var(--red);cursor:pointer;font-size:14px;line-height:1;padding:0}
+    .tag-add-row{display:flex;gap:8px}.tag-add-row .input{flex:1;min-width:0}
+    .progress-wrap{margin-bottom:18px}.progress-label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text)}
+    .progress{height:8px;background:var(--input);border-radius:4px;overflow:hidden}.progress-fill{height:100%;background:var(--green);border-radius:4px;transition:width .4s ease}
+    .data-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--text-muted)}
+    .db-pill{background:var(--input);padding:4px 10px;border-radius:4px;font-weight:600;color:var(--text)}
+
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+    .modal-overlay.open{display:flex;animation:fadeIn .15s ease}
+    .modal-box{background:var(--main);border-radius:8px;width:100%;max-width:600px;box-shadow:0 8px 32px rgba(0,0,0,.5);overflow:hidden;animation:fadeUp .25s ease}
+    .modal-head{position:relative;padding:16px 16px 0}.modal-head h3{font-size:20px;color:var(--text-strong);padding-right:30px}
+    .modal-sub{font-size:13px;color:var(--text-muted);margin-top:4px}
+    .modal-close{position:absolute;top:12px;right:12px;background:none;border:none;font-size:24px;color:var(--text-muted);cursor:pointer;line-height:1}.modal-close:hover{color:var(--text)}
+    .modal-body{padding:16px}.modal-footer{background:var(--sidebar);padding:16px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+    .role-block{background:var(--input);border-radius:6px;padding:14px;margin-bottom:10px}
+    .role-block-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:10px;color:var(--text-strong)}
+    .resume-section{margin-bottom:14px}.resume-list{list-style:none}.resume-list li{padding:5px 0 5px 16px;position:relative;font-size:14px}
+    .resume-list li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;background:var(--blurple);border-radius:1px}
+    .invite-row{display:flex;gap:8px}.invite-row .input{flex:1;min-width:0}
+    .ws-section{background:var(--input);border-radius:6px;padding:14px;margin-bottom:12px}
+    .ws-desc{font-size:14px;white-space:pre-line;color:var(--text)}
+    .ws-team{display:flex;flex-direction:column;gap:8px}
+    .ws-member{display:flex;align-items:center;gap:10px}.ws-member .avatar{width:32px;height:32px;font-size:12px}.ws-member .r{font-size:12px;color:var(--text-muted)}
+
+    .notif-item{display:block;width:100%;text-align:left;background:var(--input);border:none;border-left:3px solid var(--blurple);border-radius:6px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-family:inherit;color:var(--text)}
+    .notif-item.read{border-left-color:var(--btn-gray);opacity:.7}.notif-item:hover{background:var(--hover)}
+    .notif-text{font-size:14px}.notif-time{font-size:11px;color:var(--text-faint);margin-top:4px}
+
+    .chat-box{background:var(--input);border-radius:6px;padding:12px;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+    .chat-msg{max-width:85%}.chat-msg.mine{align-self:flex-end;text-align:right}
+    .chat-meta{font-size:11px;color:var(--text-faint);margin-bottom:3px}
+    .chat-bubble{background:#393A41;border-radius:8px;padding:8px 12px;font-size:14px;white-space:pre-line;display:inline-block;text-align:left}
+    .chat-msg.mine .chat-bubble{background:var(--blurple);color:#fff}
+    .chat-input-row{display:flex;gap:8px}.chat-input-row .input{flex:1;min-width:0}
+    .chat-empty{color:var(--text-faint);font-size:13px;text-align:center;padding:20px}
+
+    .team-card{background:var(--embed);border-left:4px solid var(--green);border-radius:8px;padding:16px;margin-bottom:12px}
+    .team-card-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+    .team-card-title{font-size:16px;font-weight:700;color:var(--text-strong)}.team-card-role{font-size:13px;color:var(--text-muted);margin-bottom:10px}
+
+    .empty{text-align:center;padding:44px 20px;background:var(--embed);border:1px dashed var(--border-light);border-radius:8px;color:var(--text-muted)}
+    .empty h4{color:var(--text-strong);font-size:16px;margin-bottom:6px}.empty p{font-size:13px;max-width:420px;margin:0 auto 14px}
+    .toast{position:fixed;bottom:22px;right:22px;background:var(--rail);color:var(--text);border-left:4px solid var(--blurple);padding:13px 20px;border-radius:6px;font-size:14px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:fadeUp .25s ease;max-width:340px}
+    .toast.hide{opacity:0;transform:translateY(10px);transition:all .2s ease}
+
+    @media (max-width:900px){
+        .app.active{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:stretch}
+        .server-rail{display:none}
+        .sidebar{position:sticky;top:0;z-index:40;height:auto;flex-direction:row;align-items:center;border-bottom:1px solid var(--border)}
+        .server-header{display:none}
+        .channels{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:8px;flex:1;min-width:0;scrollbar-width:none}
+        .channels::-webkit-scrollbar{display:none}.cat{display:none}.channel{white-space:nowrap;margin-bottom:0;flex-shrink:0}
+        .user-panel{background:transparent;flex-shrink:0}.user-meta{display:none}
+        .main-area{min-height:0}.channel-header{position:static}.profile-grid{grid-template-columns:1fr}
+        .toolbar .input{flex:1 1 100%;min-width:0}.toolbar .select{flex:1 1 140px;min-width:0;width:auto}
+        .stats{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:620px){
+        .auth-screen{padding:24px 12px}.auth-card{padding:20px}.content{padding:14px}
+        .person-row{flex-direction:column}.person-side{flex-direction:row;flex-wrap:wrap}
+        .field-row{flex-direction:column;gap:0}.field-narrow{max-width:none}.proj-date{margin-left:0;width:100%}
+        .channel-header .topic{display:none}.stats{gap:8px}.stat{padding:12px}.stat .v{font-size:19px}
+        .app-head .badge{margin-left:0}.modal-overlay{padding:16px 10px}.modal-footer .btn{flex:1}
+        .invite-row{flex-direction:column}.chat-input-row{flex-direction:column}
+        .toast{left:12px;right:12px;bottom:12px;max-width:none}.btn{min-height:42px}.btn-sm{min-height:34px}
+        .section-head h2{font-size:18px}
+    }
+    @media (max-width:420px){
+        .role-row{flex-direction:column;align-items:stretch}.role-info{min-width:0}.role-row .btn,.role-row .role-count{width:100%;text-align:center}
+        .radio-row{flex-direction:column}.proj-foot .btn{flex:1}
+    }
+    @media (prefers-reduced-motion:reduce){
+        *{animation:none!important;transition:none!important}
+        .btn:hover{transform:none}
+    }
+</style>
+</head>
+<body>
+
+<!-- Goo-фильтр для venom-эффекта кнопок -->
+<svg class="goo-defs" aria-hidden="true">
+    <defs>
+        <filter id="gooFilter">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo"/>
+            <feBlend in="SourceGraphic" in2="goo"/>
+        </filter>
+    </defs>
+</svg>
+
+<!-- AUTH -->
+<div class="auth-screen" id="authScreen">
+    <div class="auth-wrap">
+        <div class="monkey-wrap">
+            <svg id="monkey" viewBox="0 0 120 110" width="118" height="108" aria-hidden="true">
+                <circle cx="18" cy="46" r="16" fill="#8a5a3b"/><circle cx="102" cy="46" r="16" fill="#8a5a3b"/>
+                <circle cx="18" cy="46" r="9" fill="#c98f63"/><circle cx="102" cy="46" r="9" fill="#c98f63"/>
+                <circle cx="60" cy="52" r="40" fill="#8a5a3b"/>
+                <ellipse cx="60" cy="60" rx="30" ry="28" fill="#e8b98d"/>
+                <circle cx="48" cy="50" r="10" fill="#fff"/><circle cx="72" cy="50" r="10" fill="#fff"/>
+                <circle id="pupilL" cx="48" cy="50" r="4.6" fill="#2b1a10"/>
+                <circle id="pupilR" cx="72" cy="50" r="4.6" fill="#2b1a10"/>
+                <ellipse cx="60" cy="66" rx="5" ry="4" fill="#8a5a3b"/>
+                <path d="M50 76 q10 8 20 0" stroke="#8a5a3b" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="auth-brand">
+            <div class="auth-logo"><span class="a">it.</span>Team</div>
+            <div class="auth-tag">Команда для учёбы и проектов внутри колледжа</div>
+            <div class="brand-chip"><span class="it-mark"><span class="a">IT.</span><span class="b">МОСКВА</span></span></div>
+        </div>
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin" type="button">Вход</button>
+                <button class="auth-tab" id="tabRegister" type="button">Регистрация</button>
+            </div>
+            <form id="loginForm">
+                <div class="field"><label>Email</label><input class="input" type="email" id="loginEmail" placeholder="you@it.moscow" required></div>
+                <div class="field"><label>Пароль</label><input class="input" type="password" id="loginPassword" placeholder="Ваш пароль" required></div>
+                <button class="btn btn-primary btn-block" type="submit">Войти</button>
+            </form>
+            <form id="registerForm" class="hidden">
+                <div class="field"><label>Фамилия и имя</label><input class="input" type="text" id="regName" placeholder="Иван Соколов" required></div>
+                <div class="field-row">
+                    <div class="field"><label>Email</label><input class="input" type="email" id="regEmail" placeholder="you@it.moscow" required></div>
+                    <div class="field"><label>Пароль</label><input class="input" type="password" id="regPassword" placeholder="Минимум 4 символа" minlength="4" required></div>
+                </div>
+                <div class="field"><label>Учебное заведение</label><input class="input" id="regInstitution" value="IT.Москва" readonly><div class="hint">Единая сеть колледжа IT.Москва</div></div>
+                <div class="field"><label>Корпус</label><select class="select" id="regCampus" required></select></div>
+                <div class="field"><label>Кто вы</label>
+                    <div class="radio-row">
+                        <label class="radio-card"><input type="radio" name="regRole" value="student" checked> Студент</label>
+                        <label class="radio-card"><input type="radio" name="regRole" value="teacher"> Преподаватель</label>
+                    </div>
+                </div>
+                <div class="field-row">
+                    <div class="field" id="regCourseWrap"><label>Курс</label><select class="select" id="regCourse"><option value="1">1 курс</option><option value="2">2 курс</option><option value="3">3 курс</option><option value="4">4 курс</option></select></div>
+                    <div class="field"><label>Специальность</label><input class="input" type="text" id="regSpecialty" placeholder="Информационные системы"></div>
+                </div>
+                <div class="field"><label>Навыки (через запятую)</label><input class="input" type="text" id="regSkills" placeholder="Python, Figma, SQL"></div>
+                <div class="field"><label>Интересы (через запятую)</label><input class="input" type="text" id="regInterests" placeholder="хакатоны, дизайн, шахматы"></div>
+                <button class="btn btn-primary btn-block" type="submit">Создать аккаунт</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app">
+    <div class="server-rail">
+        <div class="server-icon active" onclick="switchTab('people')" title="it.Team">iT</div>
+        <div class="rail-sep"></div>
+        <div class="server-icon logo-tile" onclick="openInvite()" title="IT.Москва"><span class="it-mark" style="font-size:15px"><span class="a">IT.</span></span></div>
+        <div class="rail-spacer"></div>
+        <div class="server-icon" id="railProfile" onclick="switchTab('profile')" title="Моё резюме"></div>
+    </div>
+    <div class="sidebar">
+        <div class="server-header" onclick="openInvite()">
+            <span class="it-mark"><span class="a">IT.</span><span class="b">МОСКВА</span></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="channels">
+            <div class="cat">Навигация</div>
+            <div class="channel active" data-tab="people"><span class="hash">#</span> люди <span class="ch-count" id="peopleCount"></span></div>
+            <div class="channel" data-tab="projects"><span class="hash">#</span> проекты</div>
+            <div class="channel" data-tab="teams"><span class="hash">#</span> мои-команды</div>
+            <div class="channel" data-tab="responses"><span class="hash">#</span> отклики <span class="badge hidden" id="respBadge">0</span></div>
+            <div class="channel" data-tab="profile"><span class="hash">#</span> моё-резюме</div>
+            <div class="cat" style="margin-top:12px">Быстрые действия</div>
+            <div class="channel" onclick="openProjectModal()"><span class="hash">+</span> создать-проект</div>
+            <div class="channel" onclick="openInvite()"><span class="hash">+</span> пригласить-людей</div>
+        </div>
+        <div class="user-panel">
+            <div class="avatar" id="userAvatar"><span class="dot"></span></div>
+            <div class="user-meta"><div class="n" id="userName"></div><div class="r" id="userRole"></div></div>
+            <button class="icon-btn" onclick="logout()" title="Выйти">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+        </div>
+    </div>
+    <div class="main-area">
+        <div class="channel-header">
+            <span class="hash">#</span><span class="name" id="chName">люди</span><span class="topic" id="chTopic"></span>
+            <span class="header-spacer"></span>
+            <button class="icon-btn" onclick="openNotifications()" title="Уведомления">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="notif-dot hidden" id="notifBadge">0</span>
+            </button>
+        </div>
+        <div class="content">
+            <div class="section active" id="section-people">
+                <div class="section-head"><div><h2>Люди IT.Москва</h2><div class="section-sub" id="peopleSub"></div></div></div>
+                <div class="stats" id="peopleStats"></div>
+                <div class="toolbar">
+                    <input class="input" id="peopleSearch" placeholder="Поиск по имени, навыкам, интересам...">
+                    <select class="select" id="peopleRoleFilter"><option value="">Все участники</option><option value="student">Студенты</option><option value="teacher">Преподаватели</option></select>
+                    <select class="select" id="peopleCourseFilter"><option value="">Все курсы</option><option value="1">1 курс</option><option value="2">2 курс</option><option value="3">3 курс</option><option value="4">4 курс</option></select>
+                    <select class="select" id="peopleCampusFilter"><option value="">Все корпуса</option></select>
+                </div>
+                <div class="chips-title">Поиск по интересам</div>
+                <div class="chips" id="interestChips"></div>
+                <div id="peopleList"></div>
+            </div>
+
+            <div class="section" id="section-projects">
+                <div class="section-head">
+                    <div><h2>Проекты и команды</h2><div class="section-sub" id="projectsSub"></div></div>
+                    <button class="btn btn-primary" onclick="openProjectModal()">Создать проект</button>
+                </div>
+                <div class="toolbar">
+                    <input class="input" id="projectSearch" placeholder="Поиск по названию, описанию, ролям, навыкам...">
+                    <select class="select" id="projCampusFilter"><option value="">Все корпуса</option></select>
+                    <label class="check-label"><input type="checkbox" id="projOpenOnly"> Только открытый набор</label>
+                </div>
+                <div id="projectsList"></div>
+            </div>
+
+            <div class="section" id="section-teams">
+                <div class="section-head"><div><h2>Мои команды</h2><div class="section-sub">Проекты, где вы автор или принятый участник</div></div></div>
+                <div id="teamsList"></div>
+            </div>
+
+            <div class="section" id="section-responses">
+                <div class="section-head"><div><h2>Отклики</h2><div class="section-sub">Кандидаты, ваши отклики и приглашения</div></div></div>
+                <div class="subtabs">
+                    <button class="subtab active" id="subIncoming" onclick="switchRespTab('incoming')">На мои проекты</button>
+                    <button class="subtab" id="subOutgoing" onclick="switchRespTab('outgoing')">Мои отклики</button>
+                    <button class="subtab" id="subInvites" onclick="switchRespTab('invites')">Приглашения</button>
+                </div>
+                <div id="responsesList"></div>
+            </div>
+
+            <div class="section" id="section-profile">
+                <div class="section-head"><div><h2>Моё резюме</h2><div class="section-sub">Заполненное резюме повышает шанс попасть в команду</div></div></div>
+                <div class="profile-grid">
+                    <div class="panel">
+                        <div class="progress-wrap">
+                            <div class="progress-label"><span>Заполненность резюме</span><span id="progressPct">0%</span></div>
+                            <div class="progress"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+                        </div>
+                        <div class="field"><label>Фамилия и имя</label><input class="input" id="pfName"></div>
+                        <div class="field"><label>Учебное заведение</label><input class="input" id="pfInstitution" readonly></div><div class="field-row">
+                            <div class="field" id="pfCourseWrap"><label>Курс</label><select class="select" id="pfCourse"><option value="1">1 курс</option><option value="2">2 курс</option><option value="3">3 курс</option><option value="4">4 курс</option></select></div>
+                            <div class="field"><label>Корпус</label><select class="select" id="pfCampus"></select></div>
+                        </div>
+                        <div class="field"><label>Специальность</label><input class="input" id="pfSpecialty"></div>
+                        <div class="field"><label>О себе</label><textarea class="textarea" id="pfAbout" placeholder="Чем занимаетесь, что ищете, какие цели"></textarea></div>
+                        <button class="btn btn-primary" onclick="saveProfile()">Сохранить резюме</button>
+                    </div>
+                    <div>
+                        <div class="panel" style="margin-bottom:16px"><h3>Навыки</h3><div class="tag-edit" id="pfSkills"></div><div class="tag-add-row"><input class="input" id="pfSkillInput" placeholder="Новый навык"><button class="btn btn-secondary btn-sm" onclick="addDraftTag('skills')">Добавить</button></div></div>
+                        <div class="panel" style="margin-bottom:16px"><h3>Интересы</h3><div class="tag-edit" id="pfInterests"></div><div class="tag-add-row"><input class="input" id="pfInterestInput" placeholder="Новый интерес"><button class="btn btn-secondary btn-sm" onclick="addDraftTag('interests')">Добавить</button></div></div>
+                        <div class="panel"><h3>Достижения</h3><div class="tag-edit" id="pfAchievements"></div><div class="tag-add-row"><input class="input" id="pfAchInput" placeholder="Олимпиада, проект, сертификат..."><button class="btn btn-secondary btn-sm" onclick="addDraftTag('achievements')">Добавить</button></div></div>
+                    </div>
+                </div>
+                <div class="panel" style="margin-top:16px">
+                    <h3>Данные</h3>
+                    <div class="data-row">
+                        <span>База:</span><span class="db-pill" id="dbMode">...</span>
+                        <span id="dbCounts"></span>
+                        <button class="btn btn-secondary btn-sm" onclick="exportData()">Экспорт JSON</button>
+                        <button class="btn btn-danger btn-sm" onclick="confirmReset()">Сбросить данные</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay"><div class="modal-box" id="modalBox"></div></div>
+
+<script>
+const INSTITUTION='IT.Москва';
+const CAMPUSES=['Бирюлево','Милионщика','Колледж дизайна','Судостроительная','Вернадского'];
+
+const safeStorage=(()=>{try{const ls=window.localStorage;const k='__t';ls.setItem(k,'1');ls.removeItem(k);return ls}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})();
+
+// ----- Локальная БД: IndexedDB -> localStorage -> память -----
+const LocalDB=(()=>{
+    const NAME='campusteam_db',VER=1;
+    const STORES=['users','projects','applications','notifications','messages'];
+    let db=null,mode='localStorage';
+    const mem={};STORES.forEach(s=>mem[s]=[]);
+    const fbGet=s=>{try{return JSON.parse(safeStorage.getItem('ctdb_'+s))||mem[s]||[]}catch{return mem[s]||[]}};
+    const fbSet=(s,a)=>{mem[s]=a;try{safeStorage.setItem('ctdb_'+s,JSON.stringify(a))}catch{}};
+    function open(){return new Promise(resolve=>{
+        let done=false;const finish=m=>{if(!done){done=true;mode=m;resolve(m)}};
+        try{
+            if(!('indexedDB' in window))return finish('localStorage');
+            const rq=indexedDB.open(NAME,VER);
+            rq.onupgradeneeded=e=>{const d=e.target.result;STORES.forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:'id'})})};
+            rq.onsuccess=e=>{db=e.target.result;finish('IndexedDB')};rq.onerror=()=>finish('localStorage');
+            rq.onblocked=()=>finish('localStorage');
+            setTimeout(()=>finish(db?'IndexedDB':'localStorage'),1500);
+        }catch{finish('localStorage')}
+    })}
+    function getAll(s){if(db){return new Promise(res=>{try{const rq=db.transaction(s,'readonly').objectStore(s).getAll();rq.onsuccess=()=>res(rq.result||[]);rq.onerror=()=>res(fbGet(s))}catch{res(fbGet(s))}})}return Promise.resolve(fbGet(s))}
+    function put(s,o){if(db){return new Promise(res=>{try{const tx=db.transaction(s,'readwrite');tx.objectStore(s).put(o);tx.oncomplete=()=>res();tx.onerror=()=>res()}catch{res()}})}const a=fbGet(s);const i=a.findIndex(x=>x.id===o.id);if(i>=0)a[i]=o;else a.push(o);fbSet(s,a);return Promise.resolve()}
+    function del(s,id){if(db){return new Promise(res=>{try{const tx=db.transaction(s,'readwrite');tx.objectStore(s).delete(id);tx.oncomplete=()=>res();tx.onerror=()=>res()}catch{res()}})}fbSet(s,fbGet(s).filter(x=>x.id!==id));return Promise.resolve()}
+    function clear(s){if(db){return new Promise(res=>{try{const tx=db.transaction(s,'readwrite');tx.objectStore(s).clear();tx.oncomplete=()=>res();tx.onerror=()=>res()}catch{res()}})}fbSet(s,[]);return Promise.resolve()}
+    return{open,getAll,put,del,clear,STORES,get mode(){return mode}};
+})();
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+const parseList=s=>[...new Set(String(s||'').split(',').map(x=>x.trim()).filter(Boolean))];
+const fmtDate=iso=>new Date(iso).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const fmtTime=iso=>new Date(iso).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const initials=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const roleLabel=u=>u.role==='teacher'?'Преподаватель':`Студент, ${u.course} курс`;
+const campusOf=u=>u.campus||'Корпус не указан';
+
+let users=[],projects=[],applications=[],notifications=[],messages=[],currentUser=null;
+let activeTab='people',respTab='incoming',profileDraft=null,instInterests=[];
+const filters={people:{q:'',role:'',course:'',campus:'',interest:''},projects:{q:'',campus:'',openOnly:false}};
+const CHANNELS={
+    people:{name:'люди',topic:'Студенты и преподаватели IT.Москва — поиск по навыкам и интересам'},
+    projects:{name:'проекты',topic:'Проекты и команды — откликайтесь на нужные роли'},
+    teams:{name:'мои-команды',topic:'Ваши проекты, рабочая область и чаты'},
+    responses:{name:'отклики',topic:'Кандидаты, ваши отклики и приглашения'},
+    profile:{name:'моё-резюме',topic:'Навыки, интересы, достижения и данные'}
+};
+
+const userById=id=>users.find(u=>u.id===id);
+const projectById=id=>projects.find(p=>p.id===id);
+const instUsers=()=>users.filter(u=>u.institution===INSTITUTION);
+const instProjects=()=>projects.filter(p=>p.institution===INSTITUTION);
+const myProjects=()=>projects.filter(p=>p.authorId===currentUser.id);
+const applyType=a=>a.type||'apply';
+const roleFilled=(pid,rid)=>applications.filter(a=>a.projectId===pid&&a.roleId===rid&&a.status==='accepted').length;
+const isFull=p=>p.roles.every(r=>roleFilled(p.id,r.id)>=r.needed);
+const projStatus=p=>p.status==='closed'?'closed':(isFull(p)?'full':'open');
+const acceptedApps=pid=>applications.filter(a=>a.projectId===pid&&a.status==='accepted');
+const teamOf=p=>[...new Set([p.authorId,...acceptedApps(p.id).map(a=>a.applicantId)])].map(userById).filter(Boolean);
+const isMember=p=>p.authorId===currentUser.id||applications.some(a=>a.projectId===p.id&&a.applicantId===currentUser.id&&a.status==='accepted');
+const myRoleIn=p=>{if(p.authorId===currentUser.id)return'Автор проекта';const a=applications.find(x=>x.projectId===p.id&&x.applicantId===currentUser.id&&x.status==='accepted');const r=a&&p.roles.find(x=>x.id===a.roleId);return r?r.title:'Участник'};
+const myAppFor=(pid,rid)=>applications.find(a=>a.projectId===pid&&a.roleId===rid&&a.applicantId===currentUser.id&&applyType(a)==='apply'&&a.status!=='rejected');
+const incomingApps=()=>applications.filter(a=>{const p=projectById(a.projectId);return p&&p.authorId===currentUser.id&&applyType(a)==='apply'});
+const myApps=()=>applications.filter(a=>a.applicantId===currentUser.id&&applyType(a)==='apply');
+const myInvites=()=>applications.filter(a=>a.applicantId===currentUser.id&&applyType(a)==='invite');
+const openRolesCount=()=>instProjects().filter(p=>projStatus(p)==='open').reduce((s,p)=>s+p.roles.reduce((x,r)=>x+Math.max(0,r.needed-roleFilled(p.id,r.id)),0),0);
+const projStack=p=>(p.stack&&p.stack.length)?p.stack:[...new Set(p.roles.flatMap(r=>r.skills))];
+const dbPut=(s,o)=>LocalDB.put(s,o);
+const dbDel=(s,id)=>LocalDB.del(s,id);
+
+// ----- VENOM: декорирование всех кнопок (в т.ч. динамических) -----
+function decorateButtons(){
+    document.querySelectorAll('.btn:not([data-venom])').forEach(b=>{
+        b.dataset.venom='1';
+        const label=document.createElement('span');
+        label.className='btn-label';
+        while(b.firstChild)label.appendChild(b.firstChild);
+        b.appendChild(label);
+        const v=document.createElement('span');
+        v.className='venom';
+        v.innerHTML='<i></i><i></i><i></i><i></i><i></i>';
+        b.appendChild(v);
+    });
+}
+function initVenom(){
+    decorateButtons();
+    let raf=null;
+    new MutationObserver(()=>{
+        if(raf)return;
+        raf=requestAnimationFrame(()=>{raf=null;decorateButtons()});
+    }).observe(document.body,{childList:true,subtree:true});
+    document.addEventListener('pointermove',e=>{
+        const b=e.target&&e.target.closest?e.target.closest('.btn'):null;
+        if(!b)return;
+        const r=b.getBoundingClientRect();
+        b.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        b.style.setProperty('--my',(e.clientY-r.top)+'px');
+    },{passive:true});
+}
+
+// ----- Демо-данные -----
+async function seedData(){
+    const now=Date.now(),day=86400000;
+    users=[
+        {id:'u1',name:'Иван Соколов',email:'ivan@demo.ru',password:'demo123',institution:INSTITUTION,campus:'Бирюлево',role:'student',course:2,specialty:'Информационные системы',skills:['Python','FastAPI','SQL'],interests:['хакатоны','backend','стартапы'],achievements:['Финалист хакатона Digital Break 2025','Учебный API-сервис на FastAPI'],about:'Backend-разработчик. Собираю команду на сервис расписания.'},
+        {id:'u2',name:'Анна Кузнецова',email:'anna@demo.ru',password:'demo123',institution:INSTITUTION,campus:'Колледж дизайна',role:'student',course:1,specialty:'Дизайн цифровых продуктов',skills:['Figma','UI/UX','HTML/CSS'],interests:['дизайн','музыка','киберспорт'],achievements:['2 место на конкурсе дизайна колледжа','Портфолио на Behance'],about:'Делаю интерфейсы в Figma, хочу попасть в реальную команду.'},
+        {id:'u3',name:'Дмитрий Орлов',email:'dmitry@demo.ru',password:'demo123',institution:INSTITUTION,campus:'Вернадского',role:'student',course:3,specialty:'Программирование',skills:['JavaScript','React','HTML/CSS'],interests:['олимпиады','шахматы','backend'],achievements:['Финалист олимпиады по программированию','Учебный интернет-магазин на React'],about:'Frontend-разработчик, ищу проект с живыми пользователями.'},
+        {id:'u4',name:'Мария Лебедева',email:'maria@demo.ru',password:'demo123',institution:INSTITUTION,campus:'Вернадского',role:'teacher',course:null,specialty:'Информатика и анализ данных',skills:['Python','Machine Learning','Математика'],interests:['наука','ИИ','наставничество'],achievements:['К.ф.-м.н.','Руководитель студенческого научного кружка'],about:'Курирую исследовательские проекты студентов.'},
+        {id:'u5',name:'Артём Волков',email:'artem@demo.ru',password:'demo123',institution:INSTITUTION,campus:'Судостроительная',role:'student',course:4,specialty:'Мобильная разработка',skills:['Kotlin','Android','Jetpack Compose'],interests:['Android','спорт'],achievements:['Приложение кампуса в Google Play (учебное)'],about:'Android-разработчик. Открыт к новым проектам.'},
+        {id:'u6',name:'Елена Смирнова',email:'elena@demo.ru',password:'demo123',institution:INSTITUTION,campus:'Милионщика',role:'student',course:2,specialty:'Аналитика данных',skills:['SQL','Python','Excel','pandas'],interests:['анализ данных','настольные игры','волонтёрство'],achievements:['Курсовая по статистике на отлично'],about:'Люблю находить закономерности в данных.'}
+    ];
+    projects=[
+        {id:'p1',authorId:'u1',institution:INSTITUTION,campus:'Бирюлево',type:'Учебный проект',status:'open',title:'Сервис расписания для колледжа',desc:'Веб-сервис с актуальным расписанием и уведомлениями. Backend готов, нужны фронтенд и дизайн.',fullDesc:'Сервис расписания для IT.Москва: парсинг расписания из учебной части, push-уведомления об изменениях, личный кабинет студента и преподавателя, фильтры по корпусу и группе.\n\nЭтап 1 — API и БД (готово). Этап 2 — веб-клиент и дизайн. Этап 3 — уведомления и релиз.',stack:['Python','FastAPI','PostgreSQL','JavaScript','React','Figma','Docker'],repo:'https://github.com/it-team/schedule',roles:[{id:'r11',title:'Frontend-разработчик',skills:['JavaScript','HTML/CSS'],needed:1},{id:'r12',title:'UI-дизайнер',skills:['Figma','UI/UX'],needed:1},{id:'r13',title:'Backend-разработчик',skills:['Python','SQL'],needed:1}],createdAt:new Date(now-3*day).toISOString()},
+        {id:'p2',authorId:'u4',institution:INSTITUTION,campus:'Вернадского',type:'Исследование',status:'open',title:'Анализ успеваемости студентов',desc:'Ищем факторы, влияющие на успеваемость, строим дашборды. Поддержка преподавателя.',fullDesc:'Исследовательский проект: собираем обезличенные данные об оценках и посещаемости, проверяем гипотезы (влияние посещаемости, нагрузки, формата занятий), строим интерактивные дашборды для учебной части.\n\nСтек: Python + pandas для анализа, Chart.js для визуализации, FastAPI для отдачи агрегатов.',stack:['Python','pandas','SQL','Chart.js','FastAPI'],repo:'',roles:[{id:'r21',title:'Аналитик данных',skills:['Python','SQL','pandas'],needed:2},{id:'r22',title:'Разработчик визуализации',skills:['JavaScript','Charts'],needed:1}],createdAt:new Date(now-5*day).toISOString()},
+        {id:'p3',authorId:'u5',institution:INSTITUTION,campus:'Судостроительная',type:'Стартап',status:'open',title:'Веб-приложение кампуса',desc:'Навигация по корпусам, расписание и новости в одном веб-приложении.',fullDesc:'Единое веб-приложение кампуса: интерактивная карта корпусов, расписание, новости и события. Команда набрана, ведём разработку спринтами.',stack:['Kotlin','Jetpack Compose','Figma','Firebase'],repo:'',roles:[{id:'r31',title:'Frontend-разработчик',skills:['JavaScript','React'],needed:1},{id:'r32',title:'Дизайнер',skills:['Figma'],needed:1}],createdAt:new Date(now-8*day).toISOString()}
+    ];
+    applications=[
+        {id:'a1',type:'apply',projectId:'p1',roleId:'r12',applicantId:'u2',status:'pending',letter:'Уверенно работаю в Figma: соберу дизайн-систему, макеты всех экранов и кликабельный прототип. Могу сверстать простые страницы на HTML/CSS.',skills:['Figma','UI/UX','HTML/CSS'],achievements:'Портфолио: behance.net/anna-demo',createdAt:new Date(now-1*day).toISOString()},
+        {id:'a2',type:'apply',projectId:'p1',roleId:'r11',applicantId:'u3',status:'pending',letter:'Пишу на JavaScript и React, верстаю адаптивные интерфейсы. Подключу ваш API, настрою роутинг и состояние приложения.',skills:['JavaScript','React','HTML/CSS'],achievements:'GitHub: github.com/orlov-demo',createdAt:new Date(now-1.5*day).toISOString()},
+        {id:'a3',type:'apply',projectId:'p2',roleId:'r21',applicantId:'u6',status:'accepted',letter:'Работаю с SQL и pandas: выгрузки, очистка данных, проверка гипотез. Готова взять подготовку датасета.',skills:['SQL','Python','pandas'],achievements:'Курсовая по статистике на отлично',createdAt:new Date(now-4*day).toISOString()},
+        {id:'a4',type:'apply',projectId:'p2',roleId:'r22',applicantId:'u1',status:'pending',letter:'Могу закрыть визуализацию: дашборды на Chart.js, интеграция с API на FastAPI.',skills:['Python','FastAPI','SQL'],achievements:'Учебный API-сервис аналитики',createdAt:new Date(now-2*day).toISOString()},
+        {id:'a5',type:'apply',projectId:'p1',roleId:'r13',applicantId:'u6',status:'accepted',letter:'Возьму SQL-часть и оптимизацию запросов расписания, помогу с тестовыми данными.',skills:['SQL','Python'],achievements:'Курсовая по статистике на отлично',createdAt:new Date(now-2.5*day).toISOString()},
+        {id:'a6',type:'apply',projectId:'p3',roleId:'r31',applicantId:'u3',status:'accepted',letter:'Сверстаю интерфейс приложения кампуса на React, подключу карты корпусов.',skills:['JavaScript','React'],achievements:'Учебный интернет-магазин на React',createdAt:new Date(now-7*day).toISOString()},
+        {id:'a7',type:'apply',projectId:'p3',roleId:'r32',applicantId:'u2',status:'accepted',letter:'Сделаю дизайн-систему и макеты экранов приложения кампуса в Figma.',skills:['Figma','UI/UX'],achievements:'2 место на конкурсе дизайна',createdAt:new Date(now-7.5*day).toISOString()},
+        {id:'a8',type:'invite',projectId:'p2',roleId:'r21',applicantId:'u1',inviterId:'u4',status:'invited',letter:'Иван, у вас сильный backend и работа с данными. Приглашаю в команду аналитиков.',skills:[],achievements:'',createdAt:new Date(now-0.5*day).toISOString()}
+    ];
+    notifications=[
+        {id:'n1',userId:'u1',type:'application',text:'Анна Кузнецова откликнулась на роль «UI-дизайнер»',projectId:'p1',read:false,createdAt:new Date(now-1*day).toISOString()},
+        {id:'n2',userId:'u1',type:'application',text:'Дмитрий Орлов откликнулся на роль «Frontend-разработчик»',projectId:'p1',read:false,createdAt:new Date(now-1.5*day).toISOString()},
+        {id:'n3',userId:'u1',type:'invite',text:'Мария Лебедева приглашает вас в проект «Анализ успеваемости студентов»',projectId:'p2',read:false,createdAt:new Date(now-0.5*day).toISOString()}
+    ];
+    messages=[
+        {id:'m1',projectId:'p1',authorId:'u1',text:'Привет! Backend расписания готов, документацию API скину в чат. Нужны фронт и дизайн.',createdAt:new Date(now-2*day).toISOString()},
+        {id:'m2',projectId:'p1',authorId:'u6',text:'Отлично, тогда я возьму SQL-часть и подготовлю тестовые данные по группам.',createdAt:new Date(now-1.8*day).toISOString()}
+    ];
+    for(const s of LocalDB.STORES)await LocalDB.clear(s);
+    for(const u of users)await dbPut('users',u);
+    for(const p of projects)await dbPut('projects',p);
+    for(const a of applications)await dbPut('applications',a);
+    for(const n of notifications)await dbPut('notifications',n);
+    for(const m of messages)await dbPut('messages',m);
+}
+async function loadAll(){
+    users=await LocalDB.getAll('users');
+    if(!users.length){await seedData();return}
+    projects=await LocalDB.getAll('projects');
+    applications=await LocalDB.getAll('applications');
+    notifications=await LocalDB.getAll('notifications');
+    messages=await LocalDB.getAll('messages');
+}
+function populateCampusSelects(){
+    const opts=CAMPUSES.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    $('regCampus').innerHTML=opts;$('pfCampus').innerHTML=opts;
+    $('peopleCampusFilter').innerHTML='<option value="">Все корпуса</option>'+opts;
+    $('projCampusFilter').innerHTML='<option value="">Все корпуса</option>'+opts;
+}
+
+// ----- Обезьянка следит за вводом -----
+function setGaze(len,active){
+    const max=14,range=5.5;
+    const x=active?Math.min(len,max)/max*range:0;
+    const y=active?1.6:0;
+    const L=$('pupilL'),R=$('pupilR');
+    if(L)L.setAttribute('transform',`translate(${x} ${y})`);
+    if(R)R.setAttribute('transform',`translate(${x} ${y})`);
+}
+function initMonkey(){
+    ['loginEmail','loginPassword','regName','regEmail','regPassword'].forEach(id=>{
+        const el=$(id);if(!el)return;
+        const upd=()=>setGaze(el.value.length,true);
+        el.addEventListener('input',upd);
+        el.addEventListener('focus',upd);
+        el.addEventListener('blur',()=>setGaze(0,false));
+    });
+}
+
+// ----- AUTH -----
+$('tabLogin').addEventListener('click',()=>switchAuthTab('login'));
+$('tabRegister').addEventListener('click',()=>switchAuthTab('register'));
+function switchAuthTab(t){$('tabLogin').classList.toggle('active',t==='login');$('tabRegister').classList.toggle('active',t==='register');$('loginForm').classList.toggle('hidden',t!=='login');$('registerForm').classList.toggle('hidden',t!=='register');setGaze(0,false)}
+document.querySelectorAll('input[name="regRole"]').forEach(r=>r.addEventListener('change',()=>{$('regCourseWrap').classList.toggle('hidden',document.querySelector('input[name="regRole"]:checked').value==='teacher')}));
+$('loginForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const email=$('loginEmail').value.trim().toLowerCase();
+    const u=users.find(x=>x.email.toLowerCase()===email&&x.password===$('loginPassword').value);
+    if(!u){toast('Неверный email или пароль');return}
+    currentUser=u;safeStorage.setItem('ct_session',u.id);enterApp();toast('С возвращением, '+u.name);
+});
+$('registerForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const email=$('regEmail').value.trim().toLowerCase();
+    if(users.some(x=>x.email.toLowerCase()===email)){toast('Этот email уже зарегистрирован');return}
+    const role=document.querySelector('input[name="regRole"]:checked').value;
+    const u={id:uid('u'),name:$('regName').value.trim(),email,password:$('regPassword').value,institution:INSTITUTION,campus:$('regCampus').value,role,course:role==='student'?Number($('regCourse').value):null,specialty:$('regSpecialty').value.trim(),skills:parseList($('regSkills').value),interests:parseList($('regInterests').value),achievements:[],about:''};
+    if(!u.name){toast('Укажите имя');return}
+    users.push(u);await dbPut('users',u);currentUser=u;safeStorage.setItem('ct_session',u.id);enterApp();toast('Аккаунт создан. Создайте проект — на него откликнутся студенты');
+});
+function logout(){safeStorage.removeItem('ct_session');currentUser=null;$('app').classList.remove('active');$('authScreen').classList.remove('hidden');$('loginForm').reset();switchAuthTab('login');window.scrollTo({top:0})}
+function enterApp(){$('authScreen').classList.add('hidden');$('app').classList.add('active');renderUserPanel();switchTab('people');updateBadge();updateNotifBadge();updateDbInfo();window.scrollTo({top:0})}
+
+// ----- NAV -----
+document.querySelectorAll('.channel[data-tab]').forEach(ch=>ch.addEventListener('click',()=>switchTab(ch.dataset.tab)));
+function switchTab(name){
+    activeTab=name;
+    document.querySelectorAll('.channel[data-tab]').forEach(c=>c.classList.toggle('active',c.dataset.tab===name));
+    document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='section-'+name));
+    $('chName').textContent=CHANNELS[name].name;$('chTopic').textContent=CHANNELS[name].topic;
+    if(name==='people')renderPeople();if(name==='projects')renderProjects();if(name==='teams')renderTeams();if(name==='responses')renderResponses();if(name==='profile')openProfile();
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderUserPanel(){$('userName').textContent=currentUser.name;$('userRole').textContent=roleLabel(currentUser)+' · '+campusOf(currentUser);$('userAvatar').innerHTML=esc(initials(currentUser.name))+'<span class="dot"></span>';$('railProfile').textContent=initials(currentUser.name)}
+function updateBadge(){const n=incomingApps().filter(a=>a.status==='pending').length;$('respBadge').textContent=n;$('respBadge').classList.toggle('hidden',n===0)}
+function updateNotifBadge(){const n=notifications.filter(x=>x.userId===currentUser.id&&!x.read).length;$('notifBadge').textContent=n;$('notifBadge').classList.toggle('hidden',n===0)}
+function updateDbInfo(){if($('dbMode'))$('dbMode').textContent=LocalDB.mode;if($('dbCounts'))$('dbCounts').textContent=`${users.length} польз. · ${projects.length} проектов · ${applications.length} откликов`}
+function refreshUI(){updateBadge();updateNotifBadge();updateDbInfo();if(activeTab==='people')renderPeople();else if(activeTab==='projects')renderProjects();else if(activeTab==='teams')renderTeams();else if(activeTab==='responses')renderResponses()}
+
+// ----- NOTIFICATIONS -----
+async function notify(userId,type,text,extra={}){const n={id:uid('n'),userId,type,text,read:false,createdAt:new Date().toISOString(),...extra};notifications.push(n);await dbPut('notifications',n);if(currentUser&&userId===currentUser.id)updateNotifBadge()}
+function openNotifications(){
+    const list=notifications.filter(n=>n.userId===currentUser.id).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+    openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>Уведомления</h3><div class="modal-sub">${list.filter(n=>!n.read).length} непрочитанных</div></div>
+    <div class="modal-body">${list.length?list.map(n=>`<button class="notif-item ${n.read?'read':''}" onclick="readNotif('${n.id}')"><div class="notif-text">${esc(n.text)}</div><div class="notif-time">${fmtTime(n.createdAt)}</div></button>`).join(''):'<div class="chat-empty">Уведомлений пока нет</div>'}</div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="markAllRead()">Прочитать все</button><button class="btn btn-secondary" onclick="closeModal()">Закрыть</button></div>`);
+}
+async function readNotif(id){const n=notifications.find(x=>x.id===id);if(!n)return;n.read=true;await dbPut('notifications',n);updateNotifBadge();closeModal();
+    if(n.type==='application'||n.type==='invite_accepted')goIncoming();
+    else if(n.type==='accepted'){openWorkspace(n.projectId)}
+    else if(n.type==='rejected'){respTab='outgoing';switchTab('responses')}
+    else if(n.type==='invite'){respTab='invites';switchTab('responses')}
+    else switchTab('teams');
+}
+async function markAllRead(){for(const n of notifications.filter(x=>x.userId===currentUser.id&&!x.read)){n.read=true;await dbPut('notifications',n)}updateNotifBadge();openNotifications()}
+
+// ----- PEOPLE -----
+$('peopleSearch').addEventListener('input',e=>{filters.people.q=e.target.value;renderPeopleList()});
+$('peopleRoleFilter').addEventListener('change',e=>{filters.people.role=e.target.value;renderPeopleList()});
+$('peopleCourseFilter').addEventListener('change',e=>{filters.people.course=e.target.value;renderPeopleList()});
+$('peopleCampusFilter').addEventListener('change',e=>{filters.people.campus=e.target.value;renderPeopleList()});
+function renderPeople(){
+    const all=instUsers();$('peopleSub').textContent=INSTITUTION+' · все корпуса';$('peopleCount').textContent=all.length;
+    $('peopleStats').innerHTML=`<div class="stat"><div class="v">${all.length}</div><div class="l">участников в сети</div></div><div class="stat"><div class="v">${all.filter(u=>u.role==='student').length}</div><div class="l">студентов</div></div><div class="stat"><div class="v">${all.filter(u=>u.role==='teacher').length}</div><div class="l">преподавателей</div></div><div class="stat"><div class="v">${openRolesCount()}</div><div class="l">открытых ролей</div></div>`;
+    const freq={};all.forEach(u=>(u.interests||[]).forEach(i=>{freq[i]=(freq[i]||0)+1}));
+    instInterests=Object.keys(freq).sort((a,b)=>freq[b]-freq[a]||a.localeCompare(b,'ru')).slice(0,10);
+    $('interestChips').innerHTML=instInterests.map((i,idx)=>`<button class="chip ${filters.people.interest===i?'active':''}" onclick="toggleInterest(${idx})">${esc(i)}</button>`).join('')||'<span style="font-size:13px;color:var(--text-muted)">Пока нет интересов</span>';
+    renderPeopleList();
+}
+function toggleInterest(idx){const i=instInterests[idx];filters.people.interest=filters.people.interest===i?'':i;renderPeople()}
+function renderPeopleList(){
+    const f=filters.people,q=norm(f.q);
+    const list=instUsers().filter(u=>{
+        if(u.id===currentUser.id)return false;
+        if(f.role&&u.role!==f.role)return false;
+        if(f.course&&(u.role!=='student'||String(u.course)!==f.course))return false;
+        if(f.campus&&u.campus!==f.campus)return false;
+        if(f.interest&&!(u.interests||[]).includes(f.interest))return false;
+        if(q){const hay=norm([u.name,u.specialty,u.about,u.campus,...(u.skills||[]),...(u.interests||[])].join(' '));if(!hay.includes(q))return false}
+        return true;
+    });
+    if(!list.length){$('peopleList').innerHTML='<div class="empty"><h4>Никого не найдено</h4><p>Сбросьте фильтры или измените запрос.</p></div>';return}
+    const canInvite=myProjects().some(p=>projStatus(p)==='open');
+    $('peopleList').innerHTML=list.map(u=>`
+        <div class="person-row">
+            <div class="avatar">${esc(initials(u.name))}<span class="dot"></span></div>
+            <div class="person-body">
+                <div class="person-name">${esc(u.name)} <span class="badge ${u.role==='teacher'?'b-teacher':'b-student'}">${u.role==='teacher'?'ПРЕПОД':'СТУДЕНТ'}</span> <span class="badge b-campus">${esc(campusOf(u))}</span></div>
+                <div class="person-meta">${esc(roleLabel(u))}${u.specialty?' · '+esc(u.specialty):''}</div>
+                ${u.about?`<div class="person-about">${esc(u.about)}</div>`:''}
+                <div class="tags" style="margin-bottom:6px">${(u.skills||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
+                <div class="tags">${(u.interests||[]).map(s=>`<span class="tag tag-interest">${esc(s)}</span>`).join('')}</div>
+            </div>
+            <div class="person-side">
+                <button class="btn btn-secondary btn-sm" onclick="openResume('${u.id}')">Резюме</button>
+                ${canInvite?`<button class="btn btn-primary btn-sm" onclick="openInviteTo('${u.id}')">Пригласить</button>`:''}
+            </div>
+        </div>`).join('');
+}
+function openResume(userId){
+    const u=userById(userId);if(!u)return;
+    openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>${esc(u.name)}</h3><div class="modal-sub">${esc(roleLabel(u))} · ${esc(campusOf(u))}${u.specialty?' · '+esc(u.specialty):''}</div></div>
+    <div class="modal-body">
+        ${u.about?`<div class="resume-section"><div class="app-block-label">О себе</div><div style="font-size:14px;white-space:pre-line">${esc(u.about)}</div></div>`:''}
+        <div class="resume-section"><div class="app-block-label">Навыки</div><div class="tags">${(u.skills||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')||'—'}</div></div>
+        <div class="resume-section"><div class="app-block-label">Интересы</div><div class="tags">${(u.interests||[]).map(s=>`<span class="tag tag-interest">${esc(s)}</span>`).join('')||'—'}</div></div>
+        <div class="resume-section"><div class="app-block-label">Достижения</div>${(u.achievements||[]).length?`<ul class="resume-list">${u.achievements.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:'—'}</div>
+        <div class="resume-section"><div class="app-block-label">Контакт</div><a href="mailto:${esc(u.email)}" style="color:var(--blurple)">${esc(u.email)}</a></div>
+    </div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Закрыть</button></div>`);
+}
+
+// ----- INVITE PEOPLE -----
+function openInviteTo(userId){
+    const mine=myProjects().filter(p=>projStatus(p)==='open');
+    if(!mine.length){toast('Сначала создайте проект с открытым набором');return}
+    const u=userById(userId);
+    openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>Пригласить: ${esc(u.name)}</h3><div class="modal-sub">Выберите проект и роль со свободным местом</div></div>
+    <form onsubmit="return submitInvite(event,'${userId}')"><div class="modal-body">
+        <div class="field"><label>Проект</label><select class="select" id="invProject" onchange="fillInviteRoles()">${mine.map(p=>`<option value="${p.id}">${esc(p.title)}</option>`).join('')}</select></div>
+        <div class="field"><label>Роль</label><select class="select" id="invRole"></select></div>
+        <div class="field"><label>Сообщение</label><textarea class="textarea" id="invMsg" placeholder="Почему приглашаете, какие задачи"></textarea></div>
+    </div><div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal()">Отмена</button><button type="submit" class="btn btn-primary">Отправить приглашение</button></div></form>`);
+    fillInviteRoles();
+}
+function fillInviteRoles(){const p=projectById($('invProject').value);const free=p.roles.filter(r=>roleFilled(p.id,r.id)<r.needed);$('invRole').innerHTML=free.map(r=>`<option value="${r.id}">${esc(r.title)} (свободно ${r.needed-roleFilled(p.id,r.id)})</option>`).join('')||'<option value="">Нет свободных ролей</option>'}
+async function submitInvite(e,userId){
+    e.preventDefault();
+    const pid=$('invProject').value,rid=$('invRole').value;
+    if(!rid){toast('Нет свободной роли');return false}
+    if(applications.some(a=>a.projectId===pid&&a.roleId===rid&&a.applicantId===userId&&['invited','pending','accepted'].includes(a.status))){toast('Уже есть активный отклик или приглашение');return false}
+    const a={id:uid('a'),type:'invite',status:'invited',projectId:pid,roleId:rid,applicantId:userId,inviterId:currentUser.id,letter:$('invMsg').value.trim()||'Приглашаю вас в команду проекта.',skills:[],achievements:'',createdAt:new Date().toISOString()};
+    applications.push(a);await dbPut('applications',a);
+    await notify(userId,'invite',`${currentUser.name} приглашает вас в проект «${projectById(pid).title}»`,{projectId:pid});
+    closeModal();toast('Приглашение отправлено');updateDbInfo();return false;
+}
+
+// ----- PROJECTS -----
+$('projectSearch').addEventListener('input',e=>{filters.projects.q=e.target.value;renderProjectsList()});
+$('projCampusFilter').addEventListener('change',e=>{filters.projects.campus=e.target.value;renderProjectsList()});
+$('projOpenOnly').addEventListener('change',e=>{filters.projects.openOnly=e.target.checked;renderProjectsList()});
+function renderProjects(){$('projectsSub').textContent=INSTITUTION+' · все корпуса';renderProjectsList()}
+function renderProjectsList(){
+    const q=norm(filters.projects.q);let list=instProjects();
+    if(filters.projects.campus)list=list.filter(p=>p.campus===filters.projects.campus);
+    if(filters.projects.openOnly)list=list.filter(p=>projStatus(p)==='open');
+    if(q)list=list.filter(p=>{const a=userById(p.authorId);const hay=norm([p.title,p.desc,p.type,p.campus,a?a.name:'',...p.roles.map(r=>r.title+' '+r.skills.join(' '))].join(' '));return hay.includes(q)});
+    list=[...list].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+    if(!list.length){$('projectsList').innerHTML='<div class="empty"><h4>Проектов не найдено</h4><p>Создайте первый проект — на него откликнутся студенты.</p><button class="btn btn-primary" onclick="openProjectModal()">Создать проект</button></div>';return}
+    $('projectsList').innerHTML=list.map(projectCard).join('');
+}
+function projectCard(p){
+    const author=userById(p.authorId),isOwner=p.authorId===currentUser.id,st=projStatus(p),member=isMember(p);
+    const statusBadge=st==='open'?'<span class="badge b-open">Набор открыт</span>':st==='full'?'<span class="badge b-full">Команда набрана</span>':'<span class="badge b-closed">Набор закрыт</span>';
+    const incoming=applications.filter(a=>a.projectId===p.id&&applyType(a)==='apply'&&a.status==='pending').length;
+    const team=teamOf(p);
+    const roles=p.roles.map(r=>{
+        const filled=roleFilled(p.id,r.id);let action='';
+        if(!isOwner&&st==='open'){
+            const mine=myAppFor(p.id,r.id);
+            if(filled>=r.needed)action='<span class="role-count">Роль закрыта</span>';
+            else if(mine&&mine.status==='accepted')action='<button class="btn btn-green btn-sm" disabled>Вы в команде</button>';
+            else if(mine)action='<button class="btn btn-secondary btn-sm" disabled>Отклик отправлен</button>';
+            else action=`<button class="btn btn-primary btn-sm" onclick="openApply('${p.id}','${r.id}')">Откликнуться</button>`;
+        }
+        return `<div class="role-row"><div class="role-info"><div class="role-name">${esc(r.title)}</div><div class="tags">${r.skills.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div></div><span class="role-count">Нанято <b>${filled}</b> из <b>${r.needed}</b></span>${action}</div>`;
+    }).join('');
+    const teamRow=`<div class="team-row"><span class="team-label">Команда:</span><div class="avatar-stack">${team.map(u=>`<div class="avatar" title="${esc(u.name)}">${esc(initials(u.name))}</div>`).join('')}</div><span class="role-count">${team.length} чел.</span>${member?`<button class="btn btn-green btn-sm" onclick="openWorkspace('${p.id}')">Рабочая область</button>`:''}</div>`;
+    const ownerControls=isOwner?`<button class="btn btn-secondary btn-sm" onclick="goIncoming()">Отклики: ${incoming}</button><button class="btn btn-secondary btn-sm" onclick="openProjectModal('${p.id}')">Редактировать</button>${st!=='full'?`<button class="btn btn-secondary btn-sm" onclick="toggleProjectStatus('${p.id}')">${p.status==='open'?'Закрыть набор':'Открыть набор'}</button>`:''}<button class="btn btn-danger btn-sm" onclick="confirmDeleteProject('${p.id}')">Удалить</button>`:'';
+    return `<div class="proj-card">
+        <div class="proj-top"><div class="proj-title">${esc(p.title)}</div><div class="proj-badges">${isOwner?'<span class="badge b-owner">Ваш проект</span>':''}<span class="badge b-campus">${esc(p.campus)}</span><span class="badge b-type">${esc(p.type)}</span>${statusBadge}</div></div>
+        <div class="proj-author">Автор: ${esc(author?author.name:'Неизвестно')}${author?' · '+esc(roleLabel(author)):''}</div>
+        <div class="proj-desc">${esc(p.desc)}</div>
+        <div class="roles-title">Нужны в команду</div>${roles}${teamRow}
+        <div class="proj-foot">${ownerControls}<span class="proj-date">Опубликован ${fmtDate(p.createdAt)}</span></div>
+    </div>`;
+}
+function goIncoming(){respTab='incoming';switchTab('responses')}
+async function toggleProjectStatus(pid){const p=projectById(pid);if(!p||p.authorId!==currentUser.id)return;p.status=p.status==='open'?'closed':'open';await dbPut('projects',p);renderProjectsList();toast(p.status==='open'?'Набор открыт':'Набор закрыт')}
+
+function openProjectModal(pid=null){
+    const p=pid?projectById(pid):null;
+    openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>${p?'Редактировать проект':'Новый проект'}</h3><div class="modal-sub">Проект увидят участники IT.Москва. После публикации на него откликнутся студенты.</div></div>
+    <form onsubmit="return submitProjectForm(event,${p?`'${p.id}'`:'null'})"><div class="modal-body">
+        <div class="field"><label>Название</label><input class="input" id="npTitle" value="${p?esc(p.title):''}" required></div>
+        <div class="field"><label>Краткое описание</label><textarea class="textarea" id="npDesc" required>${p?esc(p.desc):''}</textarea></div>
+        <div class="field"><label>Стек разработки (через запятую)</label><input class="input" id="npStack" value="${p?esc((p.stack||[]).join(', ')):''}" placeholder="Python, FastAPI, React, PostgreSQL, Figma"></div>
+        <div class="field"><label>Полное описание (откроется команде после принятия)</label><textarea class="textarea" id="npFull" placeholder="Цели, этапы, архитектура, задачи">${p?esc(p.fullDesc||''):''}</textarea></div>
+        <div class="field"><label>Ссылка на репозиторий / макет</label><input class="input" id="npRepo" value="${p?esc(p.repo||''):''}" placeholder="https://github.com/..."></div>
+        <div class="field-row">
+        <div class="field"><label>Формат</label><select class="select" id="npType">${['Учебный проект','Хакатон','Стартап','Исследование','Другое'].map(t=>`<option ${p&&p.type===t?'sn;
+        setTimeout(()=>botApply(p.id,r.id,cand.id),delay);
+        delay+=2300;
+    });
+}
+async function botApply(pid,rid,bid){
+    const p=projectById(pid),r=p&&p.roles.find(x=>x.id===rid),b=userById(bid);
+    if(!p||!r||!b)return;
+    if(roleFilled(pid,rid)>=r.needed)return;
+    if(applications.some(a=>a.projectId===pid&&a.roleId===rid&&a.applicantId===bid&&a.status!=='rejected'))return;
+    const sk=b.skills.join(', ');
+    const letter=`Здравствуйте! Возьму на себя роль «${r.title}». Уверенно работаю с ${sk}. Есть учебные проекты по этому направлению, могу показать код и приступить на этой неделе. Готов(а) обсудить задачи в чате команды.`;
+    const a={id:uid('a'),type:'apply',projectId:pid,roleId:rid,applicantId:bid,status:'pending',letter,skills:b.skills,achievements:(b.achievements||[]).join('; '),createdAt:new Date().toISOString()};
+    applications.unshift(a);await dbPut('applications',a);
+    await notify(p.authorId,'application',`${b.name} откликнулся на роль «${r.title}» в проекте «${p.title}»`,{projectId:pid});
+    if(currentUser&&currentUser.id===p.authorId){toast(`Новый отклик: ${b.name} → ${r.title}`);refreshUI()}
+}
+
+function confirmDeleteProject(pid){
+    const p=projectById(pid);if(!p)return;
+    openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>Удалить проект?</h3><div class="modal-sub">«${esc(p.title)}»</div></div>
+    <div class="modal-body"><p style="font-size:14px;color:var(--text-muted)">Будут удалены отклики, приглашения, чат и уведомления по проекту. Действие необратимо.</p></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Отмена</button><button class="btn btn-danger" onclick="deleteProject('${pid}')">Удалить</button></div>`);
+}
+async function deleteProject(pid){
+    projects=projects.filter(p=>p.id!==pid);await dbDel('projects',pid);
+    for(const a of applications.filter(x=>x.projectId===pid))await dbDel('applications',a.id);
+    applications=applications.filter(x=>x.projectId!==pid);
+    for(const m of messages.filter(x=>x.projectId===pid))await dbDel('messages',m.id);
+    messages=messages.filter(x=>x.projectId!==pid);
+    for(const n of notifications.filter(x=>x.projectId===pid))await dbDel('notifications',n.id);
+    notifications=notifications.filter(x=>x.projectId!==pid);
+    closeModal();refreshUI();toast('Проект удалён');
+}
+
+// ----- APPLY -----
+function openApply(pid,rid){
+    const p=projectById(pid),r=p&&p.roles.find(x=>x.id===rid);if(!p||!r)return;
+    openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>Отклик: ${esc(r.title)}</h3><div class="modal-sub">Проект «${esc(p.title)}» · автор ${esc(userById(p.authorId)?.name||'')}</div></div>
+    <form onsubmit="return submitApplication(event,'${p.id}','${r.id}')"><div class="modal-body">
+        <div class="field"><label>Что вы умеете делать по этой роли</label><textarea class="textarea" id="apLetter" style="min-height:110px" placeholder="Какие задачи закроете, инструменты, опыт. Минимум 30 символов." required></textarea><div class="hint">Автор увидит этот текст и примет решение</div></div>
+        <div class="field"><label>Навыки для роли (через запятую)</label><input class="input" id="apSkills" value="${esc((currentUser.skills||[]).join(', '))}" required></div>
+        <div class="field"><label>Достижения, опыт, ссылки</label><textarea class="textarea" id="apAch">${esc((currentUser.achievements||[]).join('; '))}</textarea></div>
+    </div><div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal()">Отмена</button><button type="submit" class="btn btn-primary">Отправить отклик</button></div></form>`);
+}
+async function submitApplication(e,pid,rid){
+    e.preventDefault();
+    const p=projectById(pid),r=p&&p.roles.find(x=>x.id===rid);if(!p||!r)return false;
+    if(p.authorId===currentUser.id){toast('Нельзя откликнуться на свой проект');return false}
+    if(projStatus(p)!=='open'){toast('Набор закрыт');return false}
+    if(roleFilled(pid,rid)>=r.needed){toast('Роль уже закрыта');return false}
+    if(myAppFor(pid,rid)){toast('Вы уже откликались');return false}
+    const letter=$('apLetter').value.trim(),skills=parseList($('apSkills').value);
+    if(letter.length<30){toast('Распишите подробнее (минимум 30 символов)');return false}
+    if(!skills.length){toast('Укажите хотя бы один навык');return false}
+    const a={id:uid('a'),type:'apply',projectId:pid,roleId:rid,applicantId:currentUser.id,status:'pending',letter,skills,achievements:$('apAch').value.trim(),createdAt:new Date().toISOString()};
+    applications.unshift(a);await dbPut('applications',a);
+    await notify(p.authorId,'application',`${currentUser.name} откликнулся на роль «${r.title}»`,{projectId:pid});
+    closeModal();renderProjectsList();updateBadge();updateDbInfo();toast('Отклик отправлен. Автор скоро рассмотрит его');
+    scheduleOwnerReview(a);
+    return false;
+}
+function scheduleOwnerReview(a){
+    setTimeout(async()=>{
+        const app=applications.find(x=>x.id===a.id);if(!app||app.status!=='pending')return;
+        const p=projectById(app.projectId);if(!p)return;
+        const r=p.roles.find(x=>x.id===app.roleId);
+        if(r&&roleFilled(p.id,app.roleId)<r.needed){
+            app.status='accepted';await dbPut('applications',app);
+            await notify(app.applicantId,'accepted',`Ваш отклик на роль «${r.title}» в проекте «${p.title}» принят`,{projectId:p.id});
+            if(currentUser&&currentUser.id===app.applicantId){toast('Ваш отклик принят! Открыта рабочая область');refreshUI();openWorkspace(p.id)}
+        }else{
+            app.status='rejected';await dbPut('applications',app);
+            await notify(app.applicantId,'rejected',`Отклик на «${r?r.title:''}» отклонён: место занято`,{projectId:p.id});
+            if(currentUser&&currentUser.id===app.applicantId){toast('Отклик отклонён');refreshUI()}
+        }
+    },4000+Math.random()*3000);
+}
+
+// ----- RESPONSES -----
+function switchRespTab(t){respTab=t;renderResponses()}
+function renderResponses(){
+    $('subIncoming').classList.toggle('active',respTab==='incoming');$('subOutgoing').classList.toggle('active',respTab==='outgoing');$('subInvites').classList.toggle('active',respTab==='invites');
+    $('responsesList').innerHTML=respTab==='incoming'?incomingHTML():respTab==='outgoing'?outgoingHTML():invitesHTML();
+}
+const appStatusBadge=s=>({accepted:'<span class="badge b-accepted">Принят</span>',rejected:'<span class="badge b-rejected">Отклонён</span>',pending:'<span class="badge b-pending">Ожидает решения</span>',invited:'<span class="badge b-invited">Приглашение</span>',declined:'<span class="badge b-declined">Отклонено вами</span>'}[s]||'<span class="badge b-pending">Ожидает</span>');
+function appCardBody(a,view){
+    const p=projectById(a.projectId),r=p&&p.roles.find(x=>x.id===a.roleId),applicant=userById(a.applicantId);
+    const who=view==='incoming'?(applicant?applicant.name:'Неизвестно'):(p?p.title:'Проект удалён');
+    let actions='';
+    if(view==='incoming'&&a.status==='pending')actions=`<div class="app-actions"><button class="btn btn-green btn-sm" onclick="respondApp('${a.id}','accepted')">Принять в команду</button><button class="btn btn-danger btn-sm" onclick="respondApp('${a.id}','rejected')">Отклонить</button></div>`;
+    else if(view==='outgoing'&&a.status==='pending')actions=`<div class="app-actions"><button class="btn btn-secondary btn-sm" onclick="withdrawApp('${a.id}')">Отозвать отклик</button></div>`;
+    else if(view==='outgoing'&&a.status==='accepted')actions=`<div class="app-actions"><button class="btn btn-green btn-sm" onclick="openWorkspace('${a.projectId}')">Рабочая область</button></div>`;
+    else if(view==='invites'&&a.status==='invited')actions=`<div class="app-actions"><button class="btn btn-green btn-sm" onclick="acceptInvite('${a.id}')">Принять приглашение</button><button class="btn btn-danger btn-sm" onclick="declineInvite('${a.id}')">Отклонить</button></div>`;
+    const skills=(a.skills||[]).length?`<div class="app-block-label">Навыки</div><div class="tags">${a.skills.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>`:'';
+    return `<div class="app-card"><div class="app-head">
+        ${view==='incoming'?`<button class="link-btn app-applicant" onclick="openResume('${a.applicantId}')">${esc(who)}</button>`:`<span class="app-applicant">${esc(who)}</span>`}
+        <span class="app-role">Роль: ${esc(r?r.title:'—')}${view==='incoming'&&applicant?' · '+esc(roleLabel(applicant))+' · '+esc(campusOf(applicant)):''}${view==='invites'?' · от '+esc(userById(a.inviterId)?.name||'автора'):''}</span>
+        ${appStatusBadge(a.status)}</div>
+        <div class="app-block-label">${view==='invites'?'Сообщение':'Что умеет'}</div>
+        <div class="app-letter">${esc(a.letter)}</div>${skills}
+        ${a.achievements?`<div class="app-block-label">Достижения</div><div style="font-size:14px;white-space:pre-line">${esc(a.achievements)}</div>`:''}
+        ${actions}<div class="app-date">${fmtDate(a.createdAt)}</div></div>`;
+}
+function incomingHTML(){
+    const mine=myProjects();if(!mine.length)return '<div class="empty"><h4>У вас пока нет проектов</h4><p>Создайте проект — на него откликнутся студенты.</p><button class="btn btn-primary" onclick="openProjectModal()">Создать проект</button></div>';
+    let html='';
+    mine.forEach(p=>{
+        const list=applications.filter(a=>a.projectId===p.id&&applyType(a)==='apply').sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||new Date(b.createdAt)-new Date(a.createdAt));
+        html+=`<div class="app-group-title">${esc(p.title)} · откликов: ${list.length}</div>`;
+        html+=list.length?list.map(a=>appCardBody(a,'incoming')).join(''):'<div class="empty" style="padding:24px"><p style="margin:0">Откликов пока нет</p></div>';
+    });
+    return html;
+}
+function outgoingHTML(){const list=myApps().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));if(!list.length)return '<div class="empty"><h4>Вы ещё не откликались</h4><p>Найдите проект и откликнитесь на роль.</p><button class="btn btn-primary" onclick="switchTab(\'projects\')">Смотреть проекты</button></div>';return list.map(a=>appCardBody(a,'outgoing')).join('')}
+function invitesHTML(){const list=myInvites().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));if(!list.length)return '<div class="empty"><h4>Приглашений нет</h4><p>Заполните резюме — авторы проектов смогут приглашать вас.</p><button class="btn btn-primary" onclick="switchTab(\'profile\')">Заполнить резюме</button></div>';return list.map(a=>appCardBody(a,'invites')).join('')}
+async function respondApp(appId,status){
+    const a=applications.find(x=>x.id===appId);if(!a||a.status!=='pending')return;
+    const p=projectById(a.projectId);if(!p||p.authorId!==currentUser.id)return;
+    const r=p.roles.find(x=>x.id===a.roleId);
+    if(status==='accepted'){
+        if(!r||roleFilled(p.id,r.id)>=r.needed){toast('Роль уже закрыта');return}
+        a.status='accepted';await dbPut('applications',a);
+        await notify(a.applicantId,'accepted',`Ваш отклик на роль «${r.title}» в проекте «${p.title}» принят`,{projectId:p.id});
+        refreshUI();toast('Кандидат принят в команду');openWorkspace(p.id);
+    }else{
+        a.status='rejected';await dbPut('applications',a);
+        await notify(a.applicantId,'rejected',`Ваш отклик на роль «${r?r.title:''}» отклонён`,{projectId:p.id});
+        refreshUI();toast('Отклик отклонён');
+    }
+}
+async function withdrawApp(appId){const a=applications.find(x=>x.id===appId&&x.applicantId===currentUser.id&&x.status==='pending');if(!a)return;applications=applications.filter(x=>x.id!==appId);await dbDel('applications',appId);refreshUI();toast('Отклик отозван')}
+async function acceptInvite(appId){
+    const a=applications.find(x=>x.id===appId);if(!a||a.status!=='invited')return;
+    const p=projectById(a.projectId),r=p&&p.roles.find(x=>x.id===a.roleId);
+    if(!p||projStatus(p)!=='open'||roleFilled(p.id,a.roleId)>=r.needed){toast('Роль уже закрыта или набор завершён');return}
+    a.status='accepted';await dbPut('applications',a);
+    await notify(p.authorId,'invite_accepted',`${currentUser.name} принял приглашение на роль «${r.title}»`,{projectId:p.id});
+    refreshUI();toast('Вы в команде');openWorkspace(p.id);
+}
+async function declineInvite(appId){const a=applications.find(x=>x.id===appId);if(!a||a.status!=='invited')return;a.status='declined';await dbPut('applications',a);const p=projectById(a.projectId);await notify(p.authorId,'invite_declined',`${currentUser.name} отклонил приглашение`,{projectId:p.id});renderResponses();toast('Приглашение отклонено')}
+
+// ----- РАБОЧАЯ ОБЛАСТЬ -----
+function openWorkspace(pid){
+    const p=projectById(pid);if(!p)return;
+    if(!isMember(p)){toast('Рабочая область доступна только команде');return}
+    const team=teamOf(p);
+    const stack=projStack(p);
+    const teamHTML=team.map(u=>{const role=u.id===p.authorId?'Автор проекта':(applications.find(a=>a.projectId===p.id&&a.applicantId===u.id&&a.status==='accepted')||{}).roleId;const r=p.roles.find(x=>x.id===role);return `<div class="ws-member"><div class="avatar">${esc(initials(u.name))}</div><div><div style="font-weight:600">${esc(u.name)}</div><div class="r">${esc(u.id===p.authorId?'Автор проекта':(r?r.title:'Участник'))} · ${esc(campusOf(u))}</div></div></div>`}).join('');
+    openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>${esc(p.title)}</h3><div class="modal-sub">Рабочая область команды · ${esc(p.type)} · ${esc(p.campus)}</div></div>
+    <div class="modal-body">
+        <div class="ws-section"><div class="app-block-label">Стек разработки</div><div class="tags">${stack.map(s=>`<span class="tag tag-stack">${esc(s)}</span>`).join('')||'—'}</div></div>
+        <div class="ws-section"><div class="app-block-label">Полное описание проекта</div><div class="ws-desc">${esc(p.fullDesc||p.desc)}</div></div>
+        ${p.repo?`<div class="ws-section"><div class="app-block-label">Репозиторий / макет</div><a href="${esc(p.repo)}" target="_blank" rel="noopener" style="color:var(--blurple);font-size:14px;word-break:break-all">${esc(p.repo)}</a></div>`:''}
+        <div class="ws-section"><div class="app-block-label">Команда (${team.length})</div><div class="ws-team">${teamHTML}</div></div>
+        <div class="ws-section"><div class="app-block-label">Роли и набор</div>${p.roles.map(r=>`<div class="role-row" style="background:var(--embed)"><div class="role-info"><div class="role-name">${esc(r.title)}</div></div><span class="role-count">Нанято <b>${roleFilled(p.id,r.id)}</b> из <b>${r.needed}</b></span></div>`).join('')}</div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-primary" onclick="closeModal();openChat('${p.id}')">Чат команды</button><button class="btn btn-secondary" onclick="closeModal()">Закрыть</button></div>`);
+}
+
+// ----- TEAMS + CHAT -----
+function renderTeams(){
+    const list=instProjects().filter(isMember).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+    if(!list.length){$('teamsList').innerHTML='<div class="empty"><h4>Вы пока не в команде</h4><p>Откликнитесь на проект или примите приглашение.</p><button class="btn btn-primary" onclick="switchTab(\'projects\')">Найти проект</button></div>';return}
+    $('teamsList').innerHTML=list.map(p=>{
+        const team=teamOf(p);
+        return `<div class="team-card"><div class="team-card-top"><div class="team-card-title">${esc(p.title)}</div><span class="badge b-campus">${esc(p.campus)}</span></div>
+        <div class="team-card-role">Ваша роль: ${esc(myRoleIn(p))} · команда ${team.length} чел.</div>
+        <div class="team-row"><div class="avatar-stack">${team.map(u=>`<div class="avatar" title="${esc(u.name)}">${esc(initials(u.name))}</div>`).join('')}</div>
+        <button class="btn btn-green btn-sm" onclick="openWorkspace('${p.id}')">Рабочая область</button>
+        <button class="btn btn-primary btn-sm" onclick="openChat('${p.id}')">Чат</button></div></div>`;
+    }).join('');
+}
+function openChat(pid){
+    const p=projectById(pid);if(!p||!isMember(p)){toast('Чат доступен только команде');return}
+    openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>Чат команды</h3><div class="modal-sub">${esc(p.title)} · ${teamOf(p).length} участников</div></div>
+    <div class="modal-body"><div class="chat-box" id="chatMessages"></div>
+    <div class="chat-input-row"><input class="input" id="chatInput" placeholder="Написать сообщение..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendChat('${pid}')}"><button class="btn btn-primary" onclick="sendChat('${pid}')">Отправить</button></div></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Закрыть</button></div>`);
+    renderChatMessages(pid);setTimeout(()=>{const i=$('chatInput');if(i)i.focus()},50);
+}
+function renderChatMessages(pid){
+    const box=$('chatMessages');if(!box)return;
+    const list=messages.filter(m=>m.projectId===pid).sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+    box.innerHTML=list.length?list.map(m=>{const u=userById(m.authorId);const mine=m.authorId===currentUser.id;return `<div class="chat-msg ${mine?'mine':''}"><div class="chat-meta">${esc(u?u.name:'Неизвестно')} · ${fmtTime(m.createdAt)}</div><div class="chat-bubble">${esc(m.text)}</div></div>`}).join(''):'<div class="chat-empty">Сообщений пока нет. Напишите первым.</div>';
+    box.scrollTop=box.scrollHeight;
+}
+async function sendChat(pid){
+    const input=$('chatInput');if(!input)return;const text=input.value.trim();if(!text)return;
+    const p=projectById(pid);if(!p||!isMember(p))return;
+    const m={id:uid('m'),projectId:pid,authorId:currentUser.id,text,createdAt:new Date().toISOString()};
+    messages.push(m);await dbPut('messages',m);input.value='';renderChatMessages(pid);updateDbInfo();
+}
+
+// ----- PROFILE -----
+function openProfile(){
+    profileDraft=JSON.parse(JSON.stringify(currentUser));
+    $('pfName').value=profileDraft.name;$('pfInstitution').value=INSTITUTION;$('pfSpecialty').value=profileDraft.specialty||'';$('pfAbout').value=profileDraft.about||'';
+    $('pfCampus').value=profileDraft.campus||CAMPUSES[0];$('pfCourseWrap').classList.toggle('hidden',profileDraft.role==='teacher');
+    if(profileDraft.role==='student')$('pfCourse').value=String(profileDraft.course||1);
+    renderDraftTags();updateDbInfo();
+}
+function renderDraftTags(){
+    const map={skills:'pfSkills',interests:'pfInterests',achievements:'pfAchievements'};
+    Object.entries(map).forEach(([kind,id])=>{$(id).innerHTML=(profileDraft[kind]||[]).map((t,i)=>`<span class="tag-rm">${esc(t)}<button onclick="removeDraftTag('${kind}',${i})">&times;</button></span>`).join('')||'<span style="font-size:12px;color:var(--text-muted)">Пока пусто</span>'});
+    updateCompleteness();
+}
+function addDraftTag(kind){const inputId={skills:'pfSkillInput',interests:'pfInterestInput',achievements:'pfAchInput'}[kind];const v=$(inputId).value.trim();if(!v)return;if(!profileDraft[kind])profileDraft[kind]=[];if(!profileDraft[kind].includes(v))profileDraft[kind].push(v);$(inputId).value='';renderDraftTags()}
+function removeDraftTag(kind,i){profileDraft[kind].splice(i,1);renderDraftTags()}
+[['pfSkillInput','skills'],['pfInterestInput','interests'],['pfAchInput','achievements']].forEach(([id,kind])=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addDraftTag(kind)}}));
+function updateCompleteness(){const d=profileDraft;const checks=[d.about,d.specialty,(d.skills||[]).length,(d.interests||[]).length,(d.achievements||[]).length];const pct=Math.round(checks.filter(Boolean).length/checks.length*100);$('progressPct').textContent=pct+'%';$('progressFill').style.width=pct+'%'}
+async function saveProfile(){
+    const name=$('pfName').value.trim();if(!name){toast('Укажите имя');return}
+    Object.assign(profileDraft,{name,institution:INSTITUTION,campus:$('pfCampus').value,specialty:$('pfSpecialty').value.trim(),about:$('pfAbout').value.trim()});
+    if(profileDraft.role==='student')profileDraft.course=Number($('pfCourse').value);
+    const u=userById(currentUser.id);Object.assign(u,profileDraft);currentUser=u;await dbPut('users',u);renderUserPanel();updateDbInfo();toast('Резюме сохранено');
+}
+
+// ----- DATA -----
+function exportData(){
+    const data={exportedAt:new Date().toISOString(),institution:INSTITUTION,users,projects,applications,notifications,messages};
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='it-team-backup.json';a.click();URL.revokeObjectURL(a.href);toast('JSON выгружен');
+}
+function confirmReset(){
+    openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>Сбросить данные?</h3><div class="modal-sub">База будет очищена и заполнена заново</div></div>
+    <div class="modal-body"><p style="font-size:14px;color:var(--text-muted)">Все пользователи, проекты, отклики и чаты вернутся к начальному состоянию.</p></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Отмена</button><button class="btn btn-danger" onclick="resetDemo()">Сбросить</button></div>`);
+}
+async function resetDemo(){for(const s of LocalDB.STORES)await LocalDB.clear(s);safeStorage.removeItem('ct_session');location.reload()}
+
+function inviteCode(){let h=0;const s=norm(INSTITUTION);for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h.toString(36).slice(0,8)}
+function openInvite(){
+    const link='https://it.team/invite/'+inviteCode();
+    openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>Пригласить людей</h3><div class="modal-sub">Студенты и преподаватели IT.Москва попадут в общую сеть</div></div>
+    <div class="modal-body"><div class="field"><label>Ссылка-приглашение</label><div class="invite-row"><input class="input" id="inviteLink" readonly value="${esc(link)}"><button class="btn btn-primary" onclick="copyInvite()">Копировать</button></div><div class="hint">При регистрации человек выбирает корпус.</div></div></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Закрыть</button></div>`);
+}
+function copyInvite(){const input=$('inviteLink');const done=()=>toast('Ссылка скопирована');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(done).catch(()=>{input.select();try{document.execCommand('copy');done()}catch{toast('Скопируйте вручную')}})}else{input.select();try{document.execCommand('copy');done()}catch{toast('Скопируйте вручную')}}}
+
+function openModal(html){$('modalBox').innerHTML=html;$('modalOverlay').classList.add('open');document.body.classList.add('modal-open');decorateButtons()}
+function closeModal(){$('modalOverlay').classList.remove('open');$('modalBox').innerHTML='';document.body.classList.remove('modal-open')}
+$('modalOverlay').addEventListener('click',e=>{if(e.target===$('modalOverlay'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+let toastTimer=null;
+function toast(msg){document.querySelectorAll('.toast').forEach(t=>t.remove());clearTimeout(toastTimer);const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);toastTimer=setTimeout(()=>{t.classList.add('hide');setTimeout(()=>t.remove(),250)},3200)}
+
+(async function init(){
+    populateCampusSelects();
+    initMonkey();
+    initVenom();
+    await LocalDB.open();
+    await loadAll();
+    const sid=safeStorage.getItem('ct_session');const u=sid&&userById(sid);
+    if(u){currentUser=u;enterApp()}
+})();
+</script>
+</body>
+</html>

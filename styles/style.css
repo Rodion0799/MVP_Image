@@ -1,0 +1,16 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--rail:#1E1F22;--sidebar:#2B2D31;--main:#313338;--panel:#232428;--embed:#2B2D31;--input:#1E1F22;--hover:#35373C;--selected:#404249;--blurple:#5865F2;--blurple-hover:#4752C4;--green:#23A55A;--yellow:#F0B232;--red:#DA373C;--fuchsia:#EB459E;--text:#DBDEE1;--text-strong:#F2F3F5;--text-muted:#949BA4;--text-faint:#80848E;--border:#26272C;--border-light:#3F4147;--btn-gray:#4E5058;--btn-gray-hover:#6D6F78;--it-blue:#5B8DEF}
+html{scroll-behavior:smooth}
+body{font-family:"gg sans","Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;background:var(--main);color:var(--text);font-size:15px;line-height:1.45;min-height:100vh;overflow-x:hidden;overflow-y:auto}
+body.modal-open{overflow:hidden}
+.hidden{display:none!important}
+.goo-defs{position:absolute;width:0;height:0;pointer-events:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes cardIn{0%{opacity:0;transform:translateY(26px) scale(.96)}60%{opacity:1;transform:translateY(-4px) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes blob{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.15)}66%{transform:translate(-30px,25px) scale(.9)}}
+@keyframes fieldIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes shine{0%{left:-60%}100%{left:130%}}
+@keyframes aura{0%,100%{box-shadow:0 10px 24px -10px var(--glow)}50%{box-shadow:0 18px 42px -8px var(--glow)}}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:var(--sidebar)}::-webkit-scrollbar-thumb{background:#1A1B1E;border-radius:4px}
