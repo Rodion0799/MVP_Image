@@ -32,7 +32,7 @@ function projectCard(p){
     const ownerControls=isOwner?`<button class="btn btn-secondary btn-sm" onclick="goIncoming()">Отклики: ${incoming}</button><button class="btn btn-secondary btn-sm" onclick="openProjectModal('${p.id}')">Редактировать</button>${st!=='full'?`<button class="btn btn-secondary btn-sm" onclick="toggleProjectStatus('${p.id}')">${p.status==='open'?'Закрыть набор':'Открыть набор'}</button>`:''}<button class="btn btn-danger btn-sm" onclick="confirmDeleteProject('${p.id}')">Удалить</button>`:'';
     return `<div class="proj-card">
         <div class="proj-top"><div class="proj-title">${esc(p.title)}</div><div class="proj-badges">${isOwner?'<span class="badge b-owner">Ваш проект</span>':''}<span class="badge b-campus">${esc(p.campus)}</span><span class="badge b-type">${esc(p.type)}</span>${statusBadge}</div></div>
-        <div class="proj-author">Автор: ${esc(author?author.name:'Неизвестно')}${author?' · '+esc(roleLabel(author)):''}</div>
+        <div class="proj-author">Автор: ${esc(author?author.name:'Неизвестно')}${author?' · '+esc(roleLabel(author)):''}</div>${author&&!isOwner?` · <button class="link-btn" onclick="openDirectChat('${author.id}')">написать автору</button>`:''}
         <div class="proj-desc">${esc(p.desc)}</div>
         <div class="roles-title">Нужны в команду</div>${roles}${teamRow}
         <div class="proj-foot">${ownerControls}<span class="proj-date">Опубликован ${fmtDate(p.createdAt)}</span></div>

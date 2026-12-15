@@ -20,4 +20,4 @@ $('registerForm').addEventListener('submit',async e=>{
     users.push(u);await dbPut('users',u);currentUser=u;safeStorage.setItem('ct_session',u.id);enterApp();toast('Аккаунт создан. Создайте проект — на него откликнутся студенты');
 });
 function logout(){safeStorage.removeItem('ct_session');currentUser=null;$('app').classList.remove('active');$('authScreen').classList.remove('hidden');$('loginForm').reset();switchAuthTab('login');window.scrollTo({top:0})}
-function enterApp(){$('authScreen').classList.add('hidden');$('app').classList.add('active');renderUserPanel();switchTab('people');updateBadge();updateNotifBadge();updateDbInfo();window.scrollTo({top:0})}
+function enterApp(){$('authScreen').classList.add('hidden');$('app').classList.add('active');renderUserPanel();switchTab('people');updateBadge();updateNotifBadge();updateDbInfo();window.scrollTo({top:0});updateDmBadge()}

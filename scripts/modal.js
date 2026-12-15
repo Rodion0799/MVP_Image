@@ -1,7 +1,7 @@
 function openModal(html){$('modalBox').innerHTML=html;$('modalOverlay').classList.add('open');document.body.classList.add('modal-open');decorateButtons()}
 function closeModal(){$('modalOverlay').classList.remove('open');$('modalBox').innerHTML='';document.body.classList.remove('modal-open')}
 $('modalOverlay').addEventListener('click',e=>{if(e.target===$('modalOverlay'))closeModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();openDmWith=null});
 
 let toastTimer=null;
 function toast(msg){

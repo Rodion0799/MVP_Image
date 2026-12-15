@@ -7,7 +7,8 @@ function openNotifications(){
     <div class="modal-footer"><button class="btn btn-secondary" onclick="markAllRead()">Прочитать все</button><button class="btn btn-secondary" onclick="closeModal()">Закрыть</button></div>`);
 }
 async function readNotif(id){const n=notifications.find(x=>x.id===id);if(!n)return;n.read=true;await dbPut('notifications',n);updateNotifBadge();closeModal();
-    if(n.type==='application'||n.type==='invite_accepted')goIncoming();
+    if(n.type==='dm'){openDirectChat(n.dmWith)}
+    else if(n.type==='application'||n.type==='invite_accepted')goIncoming();
     else if(n.type==='accepted'){openWorkspace(n.projectId)}
     else if(n.type==='rejected'){respTab='outgoing';switchTab('responses')}
     else if(n.type==='invite'){respTab='invites';switchTab('responses')}

@@ -9,7 +9,7 @@ function appCardBody(a,view){
     const p=projectById(a.projectId),r=p&&p.roles.find(x=>x.id===a.roleId),applicant=userById(a.applicantId);
     const who=view==='incoming'?(applicant?applicant.name:'Неизвестно'):(p?p.title:'Проект удалён');
     let actions='';
-    if(view==='incoming'&&a.status==='pending')actions=`<div class="app-actions"><button class="btn btn-green btn-sm" onclick="respondApp('${a.id}','accepted')">Принять в команду</button><button class="btn btn-danger btn-sm" onclick="respondApp('${a.id}','rejected')">Отклонить</button></div>`;
+    if(view==='incoming'&&a.status==='pending')actions=`<div class="app-actions"><button class="btn btn-green btn-sm" onclick="respondApp('${a.id}','accepted')">Принять в команду</button><button class="btn btn-danger btn-sm" onclick="respondApp('${a.id}','rejected')">Отклонить</button><button class="btn btn-secondary btn-sm" onclick="openDirectChat('${a.applicantId}')">Написать</button></div>`;
     else if(view==='outgoing'&&a.status==='pending')actions=`<div class="app-actions"><button class="btn btn-secondary btn-sm" onclick="withdrawApp('${a.id}')">Отозвать отклик</button></div>`;
     else if(view==='outgoing'&&a.status==='accepted')actions=`<div class="app-actions"><button class="btn btn-green btn-sm" onclick="openWorkspace('${a.projectId}')">Рабочая область</button></div>`;
     else if(view==='invites'&&a.status==='invited')actions=`<div class="app-actions"><button class="btn btn-green btn-sm" onclick="acceptInvite('${a.id}')">Принять приглашение</button><button class="btn btn-danger btn-sm" onclick="declineInvite('${a.id}')">Отклонить</button></div>`;

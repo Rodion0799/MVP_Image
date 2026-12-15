@@ -37,7 +37,8 @@ function renderPeopleList(){
             </div>
             <div class="person-side">
                 <button class="btn btn-secondary btn-sm" onclick="openResume('${u.id}')">Резюме</button>
-                ${canInvite?`<button class="btn btn-primary btn-sm" onclick="openInviteTo('${u.id}')">Пригласить</button>`:''}
+                <button class="btn btn-primary btn-sm" onclick="openDirectChat('${u.id}')">Написать</button>
+                ${canInvite?`<button class="btn btn-outline btn-sm" onclick="openInviteTo('${u.id}')">Пригласить</button>`:''}
             </div>
         </div>`).join('');
 }
@@ -49,6 +50,5 @@ function openResume(userId){
         <div class="resume-section"><div class="app-block-label">Навыки</div><div class="tags">${(u.skills||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')||'—'}</div></div>
         <div class="resume-section"><div class="app-block-label">Интересы</div><div class="tags">${(u.interests||[]).map(s=>`<span class="tag tag-interest">${esc(s)}</span>`).join('')||'—'}</div></div>
         <div class="resume-section"><div class="app-block-label">Достижения</div>${(u.achievements||[]).length?`<ul class="resume-list">${u.achievements.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:'—'}</div>
-        <div class="resume-section"><div class="app-block-label">Контакт</div><a href="mailto:${esc(u.email)}" style="color:var(--blurple)">${esc(u.email)}</a></div>
-    </div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Закрыть</button></div>`);
+    </div><div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Закрыть</button><button class="btn btn-primary" onclick="closeModal();openDirectChat('${u.id}')">Написать сообщение</button></div>`);
 }

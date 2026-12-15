@@ -4,7 +4,18 @@ function openWorkspace(pid){
     if(!isMember(p)){toast('Рабочая область доступна только команде');return}
     const team=teamOf(p);
     const stack=projStack(p);
-    const teamHTML=team.map(u=>{const role=u.id===p.authorId?'Автор проекта':(applications.find(a=>a.projectId===p.id&&a.applicantId===u.id&&a.status==='accepted')||{}).roleId;const r=p.roles.find(x=>x.id===role);return `<div class="ws-member"><div class="avatar">${esc(initials(u.name))}</div><div><div style="font-weight:600">${esc(u.name)}</div><div class="r">${esc(u.id===p.authorId?'Автор проекта':(r?r.title:'Участник'))} · ${esc(campusOf(u))}</div></div></div>`}).join('');
+    const teamHTML=team.map(u=>{
+        const role=u.id===p.authorId?'Автор проекта':(applications.find(a=>a.projectId===p.id&&a.applicantId===u.id&&a.status==='accepted')||{}).roleId;
+        const r=p.roles.find(x=>x.id===role);
+        return `<div class="ws-member">
+            <div class="avatar">${esc(initials(u.name))}</div>
+            <div style="flex:1">
+                <div style="font-weight:600">${esc(u.name)}</div>
+                <div class="r">${esc(u.id===p.authorId?'Автор проекта':(r?r.title:'Участник'))} · ${esc(campusOf(u))}</div>
+            </div>
+            ${u.id!==currentUser.id?`<button class="btn btn-secondary btn-sm" onclick="closeModal();openDirectChat('${u.id}')">Написать</button>`:''}
+        </div>`;
+    }).join('');
     openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>${esc(p.title)}</h3><div class="modal-sub">Рабочая область команды · ${esc(p.type)} · ${esc(p.campus)}</div></div>
     <div class="modal-body">
         <div class="ws-section"><div class="app-block-label">Стек разработки</div><div class="tags">${stack.map(s=>`<span class="tag tag-stack">${esc(s)}</span>`).join('')||'—'}</div></div>

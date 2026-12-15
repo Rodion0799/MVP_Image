@@ -1,4 +1,4 @@
-let users=[],projects=[],applications=[],notifications=[],messages=[],currentUser=null;
+let users=[],projects=[],applications=[],notifications=[],messages=[],currentUser=null,openDmWith=null;
 let activeTab='people',respTab='incoming',profileDraft=null,instInterests=[];
 const filters={people:{q:'',role:'',course:'',campus:'',interest:''},projects:{q:'',campus:'',openOnly:false}};
 const CHANNELS={
@@ -6,7 +6,8 @@ const CHANNELS={
     projects:{name:'проекты',topic:'Проекты и команды — откликайтесь на нужные роли'},
     teams:{name:'мои-команды',topic:'Ваши проекты, рабочая область и чаты'},
     responses:{name:'отклики',topic:'Кандидаты, ваши отклики и приглашения'},
-    profile:{name:'моё-резюме',topic:'Навыки, интересы, достижения и данные'}
+    profile:{name:'моё-резюме',topic:'Навыки, интересы, достижения и данные'},
+    dialogs:{name:'сообщения',topic:'Личная переписка с участниками колледжа'}
 };
 
 const userById=id=>users.find(u=>u.id===id);
