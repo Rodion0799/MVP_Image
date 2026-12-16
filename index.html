@@ -11,23 +11,18 @@
     <link rel="stylesheet" href="styles/direct.css">
 </head>
 <body>
-
-    <!-- Goo-фильтр для venom-эффекта кнопок -->
     <svg class="goo-defs" aria-hidden="true">
         <defs>
             <filter id="gooFilter">
                 <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
-                <feColorMatrix in="blur" mode="matrix"
-                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo"/>
+                <feColorMatrix in="blur" mode="matrix"values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo"/>
                 <feBlend in="SourceGraphic" in2="goo"/>
             </filter>
         </defs>
     </svg>
 
-    <!-- ============================== AUTH ============================== -->
-    <div class="auth-screen" id="authScreen">
+     <div class="auth-screen" id="authScreen"> <!--auth-->
         <div class="auth-wrap">
-
             <div class="monkey-wrap">
                 <svg id="monkey" viewBox="0 0 120 110" width="118" height="108" aria-hidden="true">
                     <circle cx="18"  cy="46" r="16" fill="#8a5a3b"/>
@@ -41,24 +36,20 @@
                     <circle id="pupilL" cx="48" cy="50" r="4.6" fill="#2b1a10"/>
                     <circle id="pupilR" cx="72" cy="50" r="4.6" fill="#2b1a10"/>
                     <ellipse cx="60" cy="66" rx="5" ry="4" fill="#8a5a3b"/>
-                    <path d="M50 76 q10 8 20 0" stroke="#8a5a3b" stroke-width="3"
-                        fill="none" stroke-linecap="round"/>
+                    <path d="M50 76 q10 8 20 0" stroke="#8a5a3b" stroke-width="3" fill="none" stroke-linecap="round"/>
                 </svg>
             </div>
-
             <div class="auth-brand">
                 <div class="auth-logo"><span class="a">Skill</span>Team</div>
                 <div class="auth-tag">Команда для учёбы и проектов внутри колледжа</div>
             </div>
-
             <div class="auth-card">
                 <div class="auth-tabs">
-                    <button class="auth-tab active" id="tabLogin"    type="button">Вход</button>
-                    <button class="auth-tab"        id="tabRegister" type="button">Регистрация</button>
+                    <button class="auth-tab active" id="tabLogin" type="button">Вход</button>
+                    <button class="auth-tab" id="tabRegister" type="button">Регистрация</button>
                 </div>
 
-                <!-- Вход -->
-                <form id="loginForm">
+                <form id="loginForm"> <!--login form-->
                     <div class="field">
                         <label>Email</label>
                         <input class="input" type="email" id="loginEmail" placeholder="you@it.moscow" required>
@@ -70,8 +61,7 @@
                     <button class="btn btn-primary btn-block" type="submit">Войти</button>
                 </form>
 
-                <!-- Регистрация -->
-                <form id="registerForm" class="hidden">
+                <form id="registerForm" class="hidden"> <!--register form-->
                     <div class="field">
                         <label>Фамилия и имя</label>
                         <input class="input" type="text" id="regName" placeholder="Иван Соколов" required>
@@ -129,23 +119,19 @@
                         </div>
                         <div class="field">
                             <label>Специальность</label>
-                            <input class="input" type="text" id="regSpecialty"
-                                placeholder="Информационные системы">
+                            <input class="input" type="text" id="regSpecialty" placeholder="Информационные системы">
                         </div>
                     </div>
 
                     <div class="field">
                         <label>Навыки (через запятую)</label>
-                        <input class="input" type="text" id="regSkills"
-                            placeholder="Python, Figma, SQL">
+                        <input class="input" type="text" id="regSkills" placeholder="Python, Figma, SQL">
                     </div>
 
                     <div class="field">
                         <label>Интересы (через запятую)</label>
-                        <input class="input" type="text" id="regInterests"
-                            placeholder="хакатоны, дизайн, шахматы">
+                        <input class="input" type="text" id="regInterests" placeholder="хакатоны, дизайн, шахматы">
                     </div>
-
                     <button class="btn btn-primary btn-block" type="submit">Создать аккаунт</button>
                 </form>
             </div>
@@ -153,11 +139,9 @@
         </div>
     </div>
 
-    <!-- ============================== APP =============================== -->
-    <div class="app" id="app">
+    <div class="app" id="app"> <!--app-->
 
-        <!-- Server rail -->
-        <div class="server-rail">
+        <div class="server-rail"> <!--server rail(left-hand column in the account)-->
             <div class="server-icon active" onclick="switchTab('people')" title="SkillTeam">ST</div>
             <div class="rail-sep"></div>
             <div class="server-icon" onclick="switchTab('dialogs')" title="Сообщения">
@@ -169,13 +153,12 @@
             <div class="server-icon" id="railProfile" onclick="switchTab('profile')" title="Моё резюме"></div>
         </div>
 
-        <!-- Sidebar -->
-        <div class="sidebar">
+        <div class="sidebar"> <!--sidebar with navigation-->
             <div class="server-header" onclick="openInvite()">
                 <span class="sname">SkillTeam</span>
             </div>
 
-            <div class="channels">
+            <div class="channels"> <!--i think u should understand-->
                 <div class="cat">Навигация</div>
                 <div class="channel active" data-tab="people">
                     <span class="hash">#</span> люди
@@ -208,7 +191,7 @@
                 </div>
             </div>
 
-            <div class="user-panel">
+            <div class="user-panel"> <!--user panel at the very bottom of the navigation-->
                 <div class="avatar" id="userAvatar"><span class="dot"></span></div>
                 <div class="user-meta">
                     <div class="n" id="userName"></div>
@@ -216,36 +199,28 @@
                 </div>
                 <button class="icon-btn" onclick="logout()" title="Выйти">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"
-                            stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </button>
             </div>
         </div>
 
-        <!-- Main -->
-        <div class="main-area">
-
-            <div class="channel-header">
+        <div class="main-area"> <!--main header-->
+            <div class="channel-header"> <!--channel header, righter then SkillTeam-->
                 <span class="hash">#</span>
                 <span class="name" id="chName">люди</span>
                 <span class="topic" id="chTopic"></span>
                 <span class="header-spacer"></span>
                 <button class="icon-btn" onclick="openNotifications()" title="Уведомления">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                        <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"
-                            stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     <span class="notif-dot hidden" id="notifBadge">0</span>
                 </button>
             </div>
 
-            <div class="content">
-
-                <!-- Люди -->
-                <div class="section active" id="section-people">
+            <div class="content"> <!--content pages-->
+                <div class="section active" id="section-people"> <!--section PEOPLES(ЛЮДИ)-->
                     <div class="section-head">
                         <div>
                             <h2>Люди IT.Москва</h2>
@@ -281,8 +256,7 @@
                     <div id="peopleList"></div>
                 </div>
 
-                <!-- Проекты -->
-                <div class="section" id="section-projects">
+                <div class="section" id="section-projects"> <!--section projects(ПРОЕКТЫ)-->
                     <div class="section-head">
                         <div>
                             <h2>Проекты и команды</h2>
@@ -305,8 +279,7 @@
                     <div id="projectsList"></div>
                 </div>
 
-                <!-- Мои команды -->
-                <div class="section" id="section-teams">
+                <div class="section" id="section-teams"> <!--section teams(МОИ КОМАНДЫ)-->
                     <div class="section-head">
                         <div>
                             <h2>Мои команды</h2>
@@ -316,8 +289,7 @@
                     <div id="teamsList"></div>
                 </div>
 
-                <!-- Отклики -->
-                <div class="section" id="section-responses">
+                <div class="section" id="section-responses"> <!--section responses(ОТКЛИКИ)-->
                     <div class="section-head">
                         <div>
                             <h2>Отклики</h2>
@@ -337,7 +309,7 @@
                     <div id="responsesList"></div>
                 </div>
                 
-                <div class="section" id="section-dialogs">
+                <div class="section" id="section-dialogs"> <!--section dialogs(СООБЩЕНИЯ)-->
                     <div class="section-head">
                         <div>
                             <h2>Личные сообщения</h2>
@@ -347,8 +319,7 @@
                     <div id="dialogsList"></div>
                 </div>
 
-                <!-- Профиль -->
-                <div class="section" id="section-profile">
+                <div class="section" id="section-profile"> <!--section profile(МОЁ РЕЗЮМЕ)-->
                     <div class="section-head">
                         <div>
                             <h2>Моё резюме</h2>
@@ -356,9 +327,7 @@
                         </div>
                     </div>
 
-                    <div class="profile-grid">
-
-                        <!-- Левая колонка -->
+                    <div class="profile-grid"> <!--filling out the resume section by section-->
                         <div class="panel">
                             <div class="progress-wrap">
                                 <div class="progress-label">
@@ -406,13 +375,11 @@
                                 <textarea class="textarea" id="pfAbout"
                                     placeholder="Чем занимаетесь, что ищете, какие цели"></textarea>
                             </div>
-
                             <button class="btn btn-primary" onclick="saveProfile()">Сохранить резюме</button>
                         </div>
 
-                        <!-- Правая колонка -->
                         <div>
-                            <div class="panel" style="margin-bottom:16px">
+                            <div class="panel" style="margin-bottom:16px"> <!--right panel in section PROFILE(with skills and e.t.c)-->
                                 <h3>Навыки</h3>
                                 <div class="tag-edit" id="pfSkills"></div>
                                 <div class="tag-add-row">
@@ -422,7 +389,7 @@
                                 </div>
                             </div>
 
-                            <div class="panel" style="margin-bottom:16px">
+                            <div class="panel" style="margin-bottom:16px"> <!--интересы-->
                                 <h3>Интересы</h3>
                                 <div class="tag-edit" id="pfInterests"></div>
                                 <div class="tag-add-row">
@@ -434,7 +401,7 @@
 
                             <div class="panel">
                                 <h3>Достижения</h3>
-                                <div class="tag-edit" id="pfAchievements"></div>
+                                <div class="tag-edit" id="pfAchievements"></div> <!--достижения-->
                                 <div class="tag-add-row">
                                     <input class="input" id="pfAchInput"
                                         placeholder="Олимпиада, проект, сертификат...">
@@ -445,7 +412,7 @@
                         </div>
                     </div>
 
-                    <div class="panel" style="margin-top:16px">
+                    <div class="panel" style="margin-top:16px"> <!--данные(снизу резюме)-->
                         <h3>Данные</h3>
                         <div class="data-row">
                             <span>База:</span>
@@ -456,17 +423,14 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
-
-    <!-- ============================== MODAL ============================= -->
-    <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-overlay" id="modalOverlay"> <!--modal overlay-->
         <div class="modal-box" id="modalBox"></div>
     </div>
 
-    <!-- ============================== SCRIPTS =========================== -->
+    <!--connect scripts-->
     <script src="scripts/config.js"></script>
     <script src="scripts/utils.js"></script>
     <script src="scripts/db.js"></script>
@@ -476,7 +440,7 @@
     <script src="scripts/modal.js"></script>
     <script src="scripts/seed.js"></script>
     <script src="scripts/auth.js"></script>
-    <script src="scripts/nagivation.js"></script>
+    <script src="scripts/navigation.js"></script>
     <script src="scripts/notifications.js"></script>
     <script src="scripts/invite.js"></script>
     <script src="scripts/people.js"></script>
