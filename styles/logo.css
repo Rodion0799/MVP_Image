@@ -1,4 +1,42 @@
-/* ===== ЛОГОТИП IT.МОСКВА ===== */
-.avatar{position:relative;width:40px;height:40px;border-radius:50%;background:var(--blurple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
-.avatar .dot{position:absolute;bottom:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:var(--green);border:3px solid var(--main)}
-.avatar-stack{display:flex;align-items:center}.avatar-stack .avatar{width:30px;height:30px;font-size:11px;margin-left:-8px;border:2px solid var(--embed)}.avatar-stack .avatar:first-child{margin-left:0}.avatar-stack .avatar .dot{display:none}   
+/* logo */
+.avatar {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--blurple);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.avatar .dot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 3px solid var(--main);
+}
+.avatar-stack {
+  display: flex;
+  align-items: center;
+}
+.avatar-stack .avatar {
+  width: 30px;
+  height: 30px;
+  font-size: 11px;
+  margin-left: -8px;
+  border: 2px solid var(--embed);
+}
+.avatar-stack .avatar:first-child {
+  margin-left: 0;
+}
+.avatar-stack .avatar .dot {
+  display: none;
+}
