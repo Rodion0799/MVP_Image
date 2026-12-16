@@ -1,17 +1,64 @@
-# Name project
+# SkillTeam — IT.Москва
 
-## How to Setup project yourself
+Веб-платформа для поиска команды, единомышленников и учебных проектов внутри колледжа **IT.Москва** (все 5 корпусов: Бирюлево, Миллионщика, Колледж дизайна, Судостроительная, Вернадского).
 
-1. Copy the project to your computer.
-```bash
-git clone https://github.com/Rodion0799/MVP_Image.git <where to save>
+Подробное описание проблемы, исследования, метрик и планов развития доступно в [паспорте проекта (`PASSPORT.md`)](PASSPORT.md).
+
+---
+
+## Основной функционал MVP
+
+* **Профиль и резюме:** регистрация с выбором корпуса, курса (`1–4`) и роли (`Студент` / `Преподаватель`), заполнение навыков, интересов и достижений с индикатором готовности профиля (`%`).
+* **Поиск участников:** единая лента студентов и преподавателей колледжа с фильтрацией по корпусу, курсу, роли, навыкам и топ-10 популярным интересам.
+* **Проекты и роли:** публикация идей со стеком технологий, описанием, ссылкой на репозиторий и списком открытых ролей (с указанием требуемых навыков и количества мест).
+* **Отклики и приглашения:** подача заявок на конкретную роль с описанием опыта (от 30 символов) либо прямое приглашение кандидата автором проекта.
+* **Рабочая область и чаты:**
+  * закрытый групповой чат команды и доступ к материалам проекта после принятия заявки;
+  * личные диалоги (`1-на-1`) для предварительного знакомства и обсуждения задач;
+  * система уведомлений о новых откликах, приглашениях и сообщениях.
+* **Локальное хранилище и резервное копирование:** работа без бэкенда на базе `IndexedDB` (с резервным переключением на `localStorage`), выгрузка базы в JSON и быстрый сброс демо-данных.
+
+---
+
+## Стек технологий
+
+* **Разметка и стили:** HTML5, CSS3 (Grid, Flexbox, CSS-переменные, адаптив под десктоп и мобильные устройства).
+* **Анимации и UI:** CSS Animations (с поддержкой `prefers-reduced-motion`), Inline SVG, интерактивная подсветка кнопок (`Pointer Events`).
+* **Хранение данных:** `IndexedDB` + `localStorage` fallback.
+
+---
+
+## Структура проекта
+
+```text
+MVP_Image/
+├── index.html          # Основная разметка одностраничного приложения
+├── styles/             # Стили интерфейса, адаптив и анимации
+├── scripts/            # Клиентская логика, работа с IndexedDB и демо-данные
+├── screenshots/        # Скриншоты и инструкции по запуску
+├── PASSPORT.md         # Паспорт проекта и результаты опроса студентов
+├── .prettierrc         # Конфигурация форматирования кода
+└── README.md           # Документация репозитория
 ```
 
-2. If you want to test the website, you need to:
-- Install [Visual Studio Code](https://visualstudio.microsoft.com/ru/downloads/)
-- Install the [Live Server](https://github.com/ritwickdey/vscode-live-server) extension; you can also install it via Visual Studio Code.
-- Unzip the archive with the project into a folder that is convenient for you.
-- Run it using Visual Studio Code with the Live Stream extension.
+---
+
+## Как запустить проект локально
+
+1. **Клонируйте репозиторий** на компьютер:
+   ```bash
+    git clone https://github.com/Rodion0799/MVP_Image.git <where to save>
+   ```
+2. **Установите [Visual Studio Code](https://visualstudio.microsoft.com/ru/downloads/)**
+3. **Откройте папку проекта в Visual Studio Code.**
+4. **Установите расширение [Live Server](https://github.com/ritwickdey/vscode-live-server) во вкладке Extension (`Ctrl + Shift + X`).**
+5. **Запустите локальный сервер:** нажмите правой кнопкой мыши по `index.html` → **Open with Live Server** (или нажмите кнопку **Go Live** в правом нижнем углу редактора).
+
 <details>
-<img src="screenshots/guide_start_server.png" alt="guide-server-start" width="500">
+<summary>Показать скриншот запуска через Live Server</summary>
+
+![Запуск через Live Server](screenshots/guide_start_server.png)
+
 </details>
+
+---
