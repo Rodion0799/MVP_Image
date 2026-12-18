@@ -35,46 +35,38 @@
             viewBox="0 0 120 110"
             width="118"
             height="108"
-            aria-hidden="true"
-          >
-            <circle cx="18" cy="46" r="16" fill="#8a5a3b" />
-            <circle cx="102" cy="46" r="16" fill="#8a5a3b" />
-            <circle cx="18" cy="46" r="9" fill="#c98f63" />
-            <circle cx="102" cy="46" r="9" fill="#c98f63" />
-            <circle cx="60" cy="52" r="40" fill="#8a5a3b" />
-            <ellipse cx="60" cy="60" rx="30" ry="28" fill="#e8b98d" />
-            <circle cx="48" cy="50" r="10" fill="#fff" />
-            <circle cx="72" cy="50" r="10" fill="#fff" />
-            <circle id="pupilL" cx="48" cy="50" r="4.6" fill="#2b1a10" />
-            <circle id="pupilR" cx="72" cy="50" r="4.6" fill="#2b1a10" />
-            <ellipse cx="60" cy="66" rx="5" ry="4" fill="#8a5a3b" />
+            aria-hidden="true">
+            <circle cx="18" cy="46" r="16" fill="#8a5a3b"/>
+            <circle cx="102" cy="46" r="16" fill="#8a5a3b"/>
+            <circle cx="18" cy="46" r="9" fill="#c98f63"/>
+            <circle cx="102" cy="46" r="9" fill="#c98f63"/>
+            <circle cx="60" cy="52" r="40" fill="#8a5a3b"/>
+            <ellipse cx="60" cy="60" rx="30" ry="28" fill="#e8b98d"/>
+            <circle cx="48" cy="50" r="10" fill="#fff"/>
+            <circle cx="72" cy="50" r="10" fill="#fff"/>
+            <circle id="pupilL" cx="48" cy="50" r="4.6" fill="#2b1a10"/>
+            <circle id="pupilR" cx="72" cy="50" r="4.6" fill="#2b1a10"/>
+            <ellipse cx="60" cy="66" rx="5" ry="4" fill="#8a5a3b"/>
             <path
               d="M50 76 q10 8 20 0"
               stroke="#8a5a3b"
               stroke-width="3"
               fill="none"
-              stroke-linecap="round"
-            />
+              stroke-linecap="round"/>
           </svg>
         </div>
         <div class="auth-brand">
           <div class="auth-logo"><span class="a">Skill</span>Team</div>
-          <div class="auth-tag">
-            Команда для учёбы и проектов внутри колледжа
-          </div>
+          <div class="auth-tag">Команда для учёбы и проектов внутри колледжа</div>
         </div>
         <div class="auth-card">
           <div class="auth-tabs">
-            <button class="auth-tab active" id="tabLogin" type="button">
-              Вход
-            </button>
-            <button class="auth-tab" id="tabRegister" type="button">
-              Регистрация
-            </button>
+            <button class="auth-tab active" id="tabLogin" type="button">Вход</button>
+            <button class="auth-tab" id="tabRegister" type="button">Регистрация</button>
           </div>
 
+          <!--login form-->
           <form id="loginForm">
-            <!--login form-->
             <div class="field">
               <label>Email</label>
               <input
@@ -82,8 +74,7 @@
                 type="email"
                 id="loginEmail"
                 placeholder="you@it.moscow"
-                required
-              />
+                required/>
             </div>
             <div class="field">
               <label>Пароль</label>
@@ -92,16 +83,13 @@
                 type="password"
                 id="loginPassword"
                 placeholder="Ваш пароль"
-                required
-              />
+                required/>
             </div>
-            <button class="btn btn-primary btn-block" type="submit">
-              Войти
-            </button>
+            <button class="btn btn-primary btn-block" type="submit">Войти</button>
           </form>
 
+          <!--register form-->
           <form id="registerForm" class="hidden">
-            <!--register form-->
             <div class="field">
               <label>Фамилия и имя</label>
               <input
@@ -109,8 +97,7 @@
                 type="text"
                 id="regName"
                 placeholder="Иван Соколов"
-                required
-              />
+                required/>
             </div>
 
             <div class="field-row">
@@ -121,8 +108,7 @@
                   type="email"
                   id="regEmail"
                   placeholder="you@it.moscow"
-                  required
-                />
+                  required/>
               </div>
               <div class="field">
                 <label>Пароль</label>
@@ -132,8 +118,7 @@
                   id="regPassword"
                   placeholder="Минимум 4 символа"
                   minlength="4"
-                  required
-                />
+                  required/>
               </div>
             </div>
 
@@ -143,8 +128,7 @@
                 class="input"
                 id="regInstitution"
                 value="IT.Москва"
-                readonly
-              />
+                readonly/>
               <div class="hint">Единая сеть колледжа IT.Москва</div>
             </div>
 
@@ -152,13 +136,9 @@
               <label>Кто вы</label>
               <div class="radio-row">
                 <label class="radio-card">
-                  <input type="radio" name="regRole" value="student" checked />
-                  Студент
-                </label>
+                  <input type="radio" name="regRole" value="student" checked />Студент</label>
                 <label class="radio-card">
-                  <input type="radio" name="regRole" value="teacher" />
-                  Преподаватель
-                </label>
+                  <input type="radio" name="regRole" value="teacher" />Преподаватель</label>
               </div>
             </div>
             <div class="field" id="regGroupWrap">
@@ -200,43 +180,8 @@
       </div>
     </div>
 
+    <!--app-->
     <div class="app" id="app">
-      <!--app-->
-
-      <div class="server-rail">
-        <!--server rail(left-hand column in the account)-->
-        <div
-          class="server-icon active"
-          onclick="switchTab('people')"
-          title="SkillTeam"
-        >
-          ST
-        </div>
-        <div class="rail-sep"></div>
-        <div
-          class="server-icon"
-          onclick="switchTab('dialogs')"
-          title="Сообщения"
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </div>
-        <div class="rail-spacer"></div>
-        <div
-          class="server-icon"
-          id="railProfile"
-          onclick="switchTab('profile')"
-          title="Моё резюме"
-        ></div>
-      </div>
-
       <div class="sidebar">
         <!--sidebar with navigation-->
         <div class="server-header" onclick="openInvite()">
