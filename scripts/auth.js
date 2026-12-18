@@ -43,8 +43,6 @@ $('registerForm').addEventListener('submit', async (e) => { // creates new user 
     role,
     course: role === 'student' ? Number($('regCourse').value) : null,
     specialty: $('regSpecialty').value.trim(),
-    skills: parseList($('regSkills').value),
-    interests: parseList($('regInterests').value),
     achievements: [],
     about: '',
   };
