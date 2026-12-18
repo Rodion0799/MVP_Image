@@ -171,11 +171,17 @@
                 </label>
               </div>
             </div>
+            <div class="field" id="regGroupWrap">
+                  <label>Номер группы</label>
+                  <input class="input" id="regGroup" list="groupList" placeholder="ИСП-21" autocomplete="off">
+                  <div class="hint" id="regGroupHint">Например: ИСП-21. Проверяем по реестру групп колледжа.</div>
+            </div>
 
             <div class="field-row">
               <div class="field" id="regCourseWrap">
                 <label>Курс</label>
                 <select class="select" id="regCourse">
+                  <option value="">—</option>
                   <option value="1">1 курс</option>
                   <option value="2">2 курс</option>
                   <option value="3">3 курс</option>
@@ -183,38 +189,14 @@
                 </select>
               </div>
               <div class="field">
-                <label>Специальность</label>
-                <input
-                  class="input"
-                  type="text"
-                  id="regSpecialty"
-                  placeholder="Информационные системы"
-                />
+                <label>Корпус</label>
+                <select class="select" id="regCampus">
+
+                </select>
               </div>
             </div>
-
-            <div class="field">
-              <label>Навыки (через запятую)</label>
-              <input
-                class="input"
-                type="text"
-                id="regSkills"
-                placeholder="Python, Figma, SQL"
-              />
-            </div>
-
-            <div class="field">
-              <label>Интересы (через запятую)</label>
-              <input
-                class="input"
-                type="text"
-                id="regInterests"
-                placeholder="хакатоны, дизайн, шахматы"
-              />
-            </div>
-            <button class="btn btn-primary btn-block" type="submit">
-              Создать аккаунт
-            </button>
+                <div class="field"><label>Специальность</label><input class="input" type="text" id="regSpecialty" placeholder="Заполнится по группе"></div>
+                <button class="btn btn-primary btn-block" type="submit">Создать аккаунт</button>
           </form>
         </div>
       </div>
