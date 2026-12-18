@@ -747,22 +747,6 @@
   border-radius: 4px;
   transition: width 0.4s ease;
 }
-.data-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-.db-pill {
-  background: var(--input);
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-weight: 600;
-  color: var(--text);
-}
-
 .modal-overlay {
   display: none;
   position: fixed;
