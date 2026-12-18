@@ -120,68 +120,10 @@
 }
 .app.active {
   display: grid;
-  grid-template-columns: 72px 240px 1fr;
+  grid-template-columns: 240px 1fr;
   align-items: start;
   min-height: 100vh;
   animation: fadeIn 0.3s ease;
-}
-.server-rail {
-  background: var(--rail);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 12px 0;
-  gap: 8px;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  align-self: start;
-}
-.server-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--main);
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
-  transition:
-    border-radius 0.2s,
-    background 0.2s,
-    color 0.2s;
-  position: relative;
-}
-.server-icon:hover {
-  border-radius: 16px;
-  background: var(--blurple);
-  color: #fff;
-}
-.server-icon.active {
-  border-radius: 16px;
-  background: var(--blurple);
-  color: #fff;
-}
-.server-icon.active::before {
-  content: '';
-  position: absolute;
-  left: -12px;
-  width: 4px;
-  height: 40px;
-  background: #fff;
-  border-radius: 0 4px 4px 0;
-}
-.rail-sep {
-  width: 32px;
-  height: 2px;
-  background: var(--hover);
-  border-radius: 1px;
-}
-.rail-spacer {
-  flex: 1;
 }
 .sidebar {
   background: var(--sidebar);
@@ -1193,9 +1135,6 @@
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
     align-items: stretch;
-  }
-  .server-rail {
-    display: none;
   }
   .sidebar {
     position: sticky;

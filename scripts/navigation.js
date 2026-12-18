@@ -18,7 +18,6 @@ function renderUserPanel() { // renders current user info in sidebar
   $('userName').textContent = currentUser.name;
   $('userRole').textContent = roleLabel(currentUser) + ' · ' + campusOf(currentUser);
   $('userAvatar').innerHTML = esc(initials(currentUser.name)) + '<span class="dot"></span>';
-  $('railProfile').textContent = initials(currentUser.name);
 }
 function updateBadge() { // updates incoming applications counter badge
   const n = incomingApps().filter((a) => a.status === 'pending').length;
