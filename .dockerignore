@@ -10,3 +10,5 @@ server/*.exe
 *.db-wal
 PASSPORT.md
 README.md
+node_modules
+dist

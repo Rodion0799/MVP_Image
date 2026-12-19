@@ -33,3 +33,7 @@ server/*.exe
 *.db
 *.db-shm
 *.db-wal
+
+# trash rspack
+node_modules
+dist
