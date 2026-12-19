@@ -1,14 +1,12 @@
 /*expression (IIFE - Immediately Invoked Function Expression)*/
-(async function init() { // entry point
+(async function init() {
   populateCampusSelects();
   initMonkey();
   initVenom();
-  await LocalDB.open();
-  await loadAll();
-  const sid = safeStorage.getItem('ct_session');
-  const u = sid && userById(sid);
-  if (u) {
-    currentUser = u;
+  const me = await loadSession();
+  if (me) {
+    currentUser = me;
+    await loadAll();
     enterApp();
   }
 })();

@@ -126,37 +126,4 @@ async function sendDirect(userId) { // saves new DM to IndexedDB and notifies re
   input.value = '';
   renderDirectMessages(userId);
   await notify(userId, 'dm', `${currentUser.name} написал вам: ${text.slice(0, 60)}${text.length > 60 ? '…' : ''}`, {dmWith: currentUser.id});
-  scheduleDmReply(userId);
-}
-
-function scheduleDmReply(userId) { // simulates automatic bot reply in DM
-  const key = dmKeyOf(currentUser.id, userId);
-  const hasReply = messages.some((m) => m.dmKey === key && m.authorId === userId && Date.now() - new Date(m.createdAt).getTime() < 10000);
-  if (hasReply) return;
-  const delay = 2500 + Math.random() * 2000;
-  setTimeout(async () => {
-    if (!currentUser || currentUser.id === userId) return;
-    const partner = userById(userId);
-    if (!partner) return;
-    const replies = [
-      'Привет! Да, давай обсудим.',
-      'Спасибо, что написал! Отвечу чуть позже.',
-      'Интересно, расскажи подробнее.',
-      'Ок, я свободен на этой неделе.',
-    ];
-    const text = replies[Math.floor(Math.random() * replies.length)];
-    const m = {
-      id: uid('m'),
-      dmKey: key,
-      authorId: userId,
-      recipientId: currentUser.id,
-      read: false,
-      text,
-      createdAt: new Date().toISOString(),
-    };
-    messages.push(m);
-    await dbPut('messages', m);
-    if (openDmWith === userId) renderDirectMessages(userId);
-    updateDmBadge();
-  }, delay);
 }

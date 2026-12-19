@@ -19,17 +19,6 @@ function exportData() { // downloads all DB data as JSON backup
   URL.revokeObjectURL(a.href);
   toast('JSON выгружен');
 }
-function confirmReset() { // opens database reset confirmation modal
-  openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>Сбросить данные?</h3><div class="modal-sub">База будет очищена и заполнена заново</div></div>
-    <div class="modal-body"><p style="font-size:14px;color:var(--text-muted)">Все пользователи, проекты, отклики и чаты вернутся к начальному состоянию.</p></div>
-    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Отмена</button><button class="btn btn-danger" onclick="resetDemo()">Сбросить</button></div>`);
-}
-async function resetDemo() { // clears DB, logs out and reloads page
-  for (const s of LocalDB.STORES) await LocalDB.clear(s);
-  safeStorage.removeItem('ct_session');
-  location.reload();
-}
-
 function inviteCode() { // generates short base36 hash from institution name
   let h = 0;
   const s = norm(INSTITUTION);

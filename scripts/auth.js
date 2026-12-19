@@ -1,66 +1,75 @@
-// authentication and session management
-$('tabLogin').addEventListener('click', () => switchAuthTab('login')); // login tab switch
-$('tabRegister').addEventListener('click', () => switchAuthTab('register')); // register tab switch
+// authentication and session management (server-side sessions)
+$('tabLogin').addEventListener('click', () => switchAuthTab('login'));
+$('tabRegister').addEventListener('click', () => switchAuthTab('register'));
 
-function switchAuthTab(t) { // toggles login/register forms and resets mascot gaze
+function switchAuthTab(t) {
   $('tabLogin').classList.toggle('active', t === 'login');
   $('tabRegister').classList.toggle('active', t === 'register');
   $('loginForm').classList.toggle('hidden', t !== 'login');
   $('registerForm').classList.toggle('hidden', t !== 'register');
   setGaze(0, false);
 }
-document.querySelectorAll('input[name="regRole"]').forEach((r) => r.addEventListener('change', () => { // hides course field for teachers
+
+document.querySelectorAll('input[name="regRole"]').forEach((r) =>
+  r.addEventListener('change', () => {
     $('regCourseWrap').classList.toggle('hidden', document.querySelector('input[name="regRole"]:checked').value === 'teacher');
-  }));
-$('loginForm').addEventListener('submit', (e) => { // validates credentials and logs user in
+  })
+);
+
+async function authRequest(path, payload) {
+  return apiRequest(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+}
+
+$('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const email = $('loginEmail').value.trim().toLowerCase();
-  const u = users.find((x) => x.email.toLowerCase() === email && x.password === $('loginPassword').value);
-  if (!u) {
-    toast('Неверный email или пароль');
-    return;
+  try {
+    const user = await authRequest('/api/auth/login', {
+      email: $('loginEmail').value.trim().toLowerCase(),
+      password: $('loginPassword').value,
+    });
+    currentUser = user;
+    await loadAll();
+    enterApp();
+    toast('С возвращением, ' + user.name);
+  } catch (err) {
+    toast(err.message || 'Не удалось войти');
   }
-  currentUser = u;
-  safeStorage.setItem('ct_session', u.id);
-  enterApp();
-  toast('С возвращением, ' + u.name);
-});
-$('registerForm').addEventListener('submit', async (e) => { // creates new user in IndexedDB and logs in
-  e.preventDefault();
-  const email = $('regEmail').value.trim().toLowerCase();
-  if (users.some((x) => x.email.toLowerCase() === email)) {
-    toast('Этот email уже зарегистрирован');
-    return;
-  }
-  const role = document.querySelector('input[name="regRole"]:checked').value;
-  const u = {
-    id: uid('u'),
-    name: $('regName').value.trim(),
-    email,
-    password: $('regPassword').value,
-    institution: INSTITUTION,
-    campus: $('regCampus').value,
-    role,
-    course: role === 'student' ? Number($('regCourse').value) : null,
-    specialty: $('regSpecialty').value.trim(),
-    achievements: [],
-    about: '',
-  };
-  if (!u.name) {
-    toast('Укажите имя');
-    return;
-  }
-  users.push(u);
-  await dbPut('users', u);
-  currentUser = u;
-  safeStorage.setItem('ct_session', u.id);
-  enterApp();
-  toast('Аккаунт создан. Создайте проект — на него откликнутся студенты');
 });
 
-function logout() { // clears session and returns to auth screen
-  safeStorage.removeItem('ct_session');
+$('registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const role = document.querySelector('input[name="regRole"]:checked').value;
+  try {
+    const user = await authRequest('/api/auth/register', {
+      name: $('regName').value.trim(),
+      email: $('regEmail').value.trim().toLowerCase(),
+      password: $('regPassword').value,
+      institution: $('regInstitution').value,
+      campus: $('regCampus').value,
+      role,
+      course: role === 'student' ? Number($('regCourse').value) : null,
+      specialty: $('regSpecialty').value.trim(),
+      group: $('regGroup').value.trim(),
+    });
+    currentUser = user;
+    await loadAll();
+    enterApp();
+    toast('Аккаунт создан. Создайте проект — на него откликнутся студенты');
+  } catch (err) {
+    toast(err.message || 'Не удалось зарегистрироваться');
+  }
+});
+
+async function logout() {
+  try {
+    await apiRequest('/api/auth/logout', { method: 'POST' });
+  } catch {}
   currentUser = null;
+  users = projects = applications = notifications = messages = [];
   $('app').classList.remove('active');
   $('authScreen').classList.remove('hidden');
   $('loginForm').reset();
@@ -68,7 +77,7 @@ function logout() { // clears session and returns to auth screen
   window.scrollTo({ top: 0 });
 }
 
-function enterApp() { // shows main app and initializes user UI
+function enterApp() {
   $('authScreen').classList.add('hidden');
   $('app').classList.add('active');
   renderUserPanel();
