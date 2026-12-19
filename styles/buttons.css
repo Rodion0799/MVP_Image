@@ -315,6 +315,153 @@
   background: var(--input);
   color: var(--text);
 }
+
+/* custom dropdown (native select is kept in the DOM but hidden) */
+.select-native {
+  display: none;
+}
+.select-wrap {
+  position: relative;
+  width: 100%;
+}
+.select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--input);
+  border: 1px solid var(--input);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.select-trigger:hover {
+  background: var(--hover);
+}
+.select-trigger:focus-visible,
+.select-wrap.is-open .select-trigger {
+  border-color: var(--blurple);
+  box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.18);
+}
+.select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select-value.is-placeholder {
+  color: var(--text-faint);
+}
+.select-chevron {
+  flex: 0 0 auto;
+  display: flex;
+  color: var(--text-muted);
+  transition: transform 0.18s ease;
+}
+.select-wrap.is-open .select-chevron {
+  transform: rotate(180deg);
+  color: var(--blurple);
+}
+.select-menu {
+  display: none;
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 32px));
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--sidebar);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 4px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  animation: selectIn 0.14s ease;
+}
+.select-wrap.is-open {
+  z-index: 70;
+}
+.field.has-open-select {
+  position: relative;
+  z-index: 70;
+}
+.select-wrap.is-open .select-menu {
+  display: block;
+}
+.select-wrap.is-left .select-menu {
+  left: auto;
+  right: 0;
+}
+.select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.select-option:hover,
+.select-option.is-active {
+  background: var(--hover);
+  color: var(--text-strong);
+}
+.select-option.is-selected {
+  background: var(--blurple);
+  color: #fff;
+}
+.select-option.is-selected:hover,
+.select-option.is-selected.is-active {
+  background: var(--blurple);
+}
+.select-option-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select-check {
+  flex: 0 0 auto;
+  opacity: 0;
+}
+.select-option.is-selected .select-check {
+  opacity: 1;
+}
+.select-empty {
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+@keyframes selectIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .field-row {
   display: flex;
   gap: 12px;
