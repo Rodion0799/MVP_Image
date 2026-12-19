@@ -196,7 +196,6 @@ async function submitProjectForm(e, pid) { // // saves new or updated project
     projects.unshift(p);
     await dbPut('projects', p);
     toast('Проект опубликован. Ждите откликов студентов');
-    scheduleBotApplications(p);
   }
   closeModal();
   switchTab('projects');
@@ -231,82 +230,6 @@ function stepRole(btn, delta) { // changes required people count within min/max
   const max = Number(input.max) || 10;
   input.value = Math.max(min, Math.min(max, (Number(input.value) || min) + delta));
 }
-function scheduleBotApplications(p) { // simulates bot responses after delay
-  const bots = users.filter(
-    (u) => u.id !== p.authorId && u.institution === INSTITUTION
-  );
-  let delay = 1800;
-  p.roles.forEach((r) => {
-    const cand =
-      bots.find(
-        (b) =>
-          b.skills.some((s) => r.skills.includes(s)) &&
-          !applications.some(
-            (a) =>
-              a.projectId === p.id &&
-              a.roleId === r.id &&
-              a.applicantId === b.id
-          )
-      ) ||
-      bots.find(
-        (b) =>
-          !applications.some(
-            (a) =>
-              a.projectId === p.id &&
-              a.roleId === r.id &&
-              a.applicantId === b.id
-          )
-      );
-    if (!cand) return;
-    setTimeout(() => botApply(p.id, r.id, cand.id), delay);
-    delay += 2300;
-  });
-}
-
-async function botApply(pid, rid, bid) { // creates bot application and notifies owner
-  const p = projectById(pid),
-    r = p && p.roles.find((x) => x.id === rid),
-    b = userById(bid);
-  if (!p || !r || !b) return;
-  if (roleFilled(pid, rid) >= r.needed) return;
-  if (
-    applications.some(
-      (a) =>
-        a.projectId === pid &&
-        a.roleId === rid &&
-        a.applicantId === bid &&
-        a.status !== 'rejected'
-    )
-  )
-    return;
-  const sk = b.skills.join(', ');
-  const letter = `Здравствуйте! Возьму на себя роль «${r.title}». Уверенно работаю с ${sk}. Есть учебные проекты по этому направлению, могу показать код и приступить на этой неделе. Готов(а) обсудить задачи в чате команды.`;
-  const a = {
-    id: uid('a'),
-    type: 'apply',
-    projectId: pid,
-    roleId: rid,
-    applicantId: bid,
-    status: 'pending',
-    letter,
-    skills: b.skills,
-    achievements: (b.achievements || []).join('; '),
-    createdAt: new Date().toISOString(),
-  };
-  applications.unshift(a);
-  await dbPut('applications', a);
-  await notify(
-    p.authorId,
-    'application',
-    `${b.name} откликнулся на роль «${r.title}» в проекте «${p.title}»`,
-    { projectId: pid }
-  );
-  if (currentUser && currentUser.id === p.authorId) {
-    toast(`Новый отклик: ${b.name} → ${r.title}`);
-    refreshUI();
-  }
-}
-
 function confirmDeleteProject(pid) { // delete confirmation modal
   const p = projectById(pid);
   if (!p) return;
