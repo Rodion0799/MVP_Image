@@ -92,6 +92,7 @@
 
     const wrap = document.createElement('div');
     wrap.className = 'select-wrap';
+    if (select.id) wrap.dataset.select = select.id;
 
     const trigger = document.createElement('button');
     trigger.type = 'button';

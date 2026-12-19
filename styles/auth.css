@@ -365,8 +365,16 @@
 }
 .toolbar .select-wrap {
   width: auto;
-  min-width: 150px;
-  flex: 0;
+  min-width: 120px;
+  flex: 0 1 130px;
+}
+.toolbar .select-wrap[data-select$='CampusFilter'] {
+  flex: 0 0 190px;
+  min-width: 190px;
+}
+.toolbar .select-wrap[data-select='peopleRoleFilter'] {
+  flex: 0 0 160px;
+  min-width: 160px;
 }
 .check-label {
   display: inline-flex;
@@ -872,6 +880,7 @@
   border-radius: 0;
   border-left: 0;
   border-right: 0;
+  appearance: textfield;
   -moz-appearance: textfield;
 }
 .stepper .role-needed::-webkit-outer-spin-button,
@@ -1265,8 +1274,11 @@
   .toolbar .input {
     flex: 1 1 100%;
     min-width: 0;
+    max-width: none;
   }
-  .toolbar .select-wrap {
+  .toolbar .select-wrap,
+  .toolbar .select-wrap[data-select$='CampusFilter'],
+  .toolbar .select-wrap[data-select='peopleRoleFilter'] {
     flex: 1 1 140px;
     min-width: 0;
     width: auto;
