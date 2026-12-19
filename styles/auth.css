@@ -810,20 +810,113 @@
   gap: 8px;
   flex-wrap: wrap;
 }
+#npRoles {
+  counter-reset: role;
+}
 .role-block {
-  background: var(--input);
-  border-radius: 6px;
-  padding: 14px;
+  counter-increment: role;
+  background: var(--panel);
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--blurple);
+  border-radius: 8px;
+  padding: 14px 16px 4px;
   margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 .role-block-head {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 8px;
   font-size: 13px;
   font-weight: 700;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
   color: var(--text-strong);
+}
+.role-block-head::before {
+  content: counter(role);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--blurple);
+  color: #fff;
+  font-size: 11px;
+}
+.role-block-head > span:first-child {
+  flex: 1;
+}
+.role-block .field {
+  margin-bottom: 12px;
+}
+.role-block .input {
+  background: var(--input);
+  border-color: var(--border-light);
+}
+.role-block .input:hover {
+  border-color: var(--btn-gray);
+}
+.role-block .field-narrow {
+  max-width: 132px;
+}
+.stepper {
+  display: flex;
+  align-items: stretch;
+}
+.stepper .role-needed {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  -moz-appearance: textfield;
+}
+.stepper .role-needed::-webkit-outer-spin-button,
+.stepper .role-needed::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.stepper-btn {
+  flex: 0 0 30px;
+  background: var(--input);
+  border: 1px solid var(--border-light);
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.stepper-btn:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.stepper-btn:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.stepper-btn:hover {
+  background: var(--hover);
+  color: var(--text-strong);
+}
+.stepper-btn:active {
+  background: var(--blurple);
+  color: #fff;
+}
+.role-block .link-btn {
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(218, 55, 60, 0.08);
+}
+.role-block .link-btn:hover {
+  color: #fff;
+  background: var(--red);
+  text-decoration: none;
 }
 .resume-section {
   margin-bottom: 14px;

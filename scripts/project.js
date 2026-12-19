@@ -220,11 +220,17 @@ function addRoleBlock(data = null) { // adds role input block to form
   div.innerHTML = `<div class="role-block-head"><span>${d.id ? 'Роль' : 'Новая роль'}</span>${d.locked ? '<span style="font-size:11px;color:var(--text-faint)">есть принятые участники</span>' : `<button type="button" class="link-btn" onclick="this.closest('.role-block').remove()">Удалить</button>`}</div>
     <div class="field"><label>Название роли</label><input class="input role-title" value="${esc(d.title)}" placeholder="Frontend-разработчик"></div>
     <div class="field-row"><div class="field"><label>Нужные навыки (через запятую)</label><input class="input role-skills" value="${esc((d.skills || []).join(', '))}" placeholder="JavaScript, HTML/CSS"></div>
-    <div class="field field-narrow"><label>Человек</label><input class="input role-needed" type="number" min="${d.min || 1}" max="10" value="${d.needed || 1}"></div></div>`;
+    <div class="field field-narrow"><label>Человек</label><div class="stepper"><button type="button" class="stepper-btn" onclick="stepRole(this,-1)" aria-label="Уменьшить">&minus;</button><input class="input role-needed" type="number" min="${d.min || 1}" max="10" value="${d.needed || 1}"><button type="button" class="stepper-btn" onclick="stepRole(this,1)" aria-label="Увеличить">+</button></div></div></div>`;
   $('npRoles').appendChild(div);
   decorateButtons();
 }
 
+function stepRole(btn, delta) { // changes required people count within min/max
+  const input = btn.parentElement.querySelector('.role-needed');
+  const min = Number(input.min) || 1;
+  const max = Number(input.max) || 10;
+  input.value = Math.max(min, Math.min(max, (Number(input.value) || min) + delta));
+}
 function scheduleBotApplications(p) { // simulates bot responses after delay
   const bots = users.filter(
     (u) => u.id !== p.authorId && u.institution === INSTITUTION
