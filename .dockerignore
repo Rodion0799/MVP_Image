@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.env.example
+screenshots
+server/data
+server/*.exe
+*.db
+*.db-shm
+*.db-wal
+PASSPORT.md
+README.md
