@@ -5,8 +5,12 @@ function openProfile() { // clones user into draft and fills form
   $('pfSpecialty').value = profileDraft.specialty || '';
   $('pfAbout').value = profileDraft.about || '';
   $('pfCampus').value = profileDraft.campus || CAMPUSES[0];
+  if (window.syncSelect) syncSelect('pfCampus');
   $('pfCourseWrap').classList.toggle('hidden', profileDraft.role === 'teacher');
-  if (profileDraft.role === 'student') $('pfCourse').value = String(profileDraft.course || 1);
+  if (profileDraft.role === 'student') {
+    $('pfCourse').value = String(profileDraft.course || 1);
+    if (window.syncSelect) syncSelect('pfCourse');
+  }
   renderDraftTags();
   updateDbInfo();
 }
