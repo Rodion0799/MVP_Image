@@ -1,7 +1,6 @@
 function openProfile() { // clones user into draft and fills form
   profileDraft = JSON.parse(JSON.stringify(currentUser));
   $('pfName').value = profileDraft.name;
-  $('pfInstitution').value = INSTITUTION;
   $('pfSpecialty').value = profileDraft.specialty || '';
   $('pfAbout').value = profileDraft.about || '';
   $('pfCampus').value = profileDraft.campus || CAMPUSES[0];
@@ -66,7 +65,7 @@ function updateCompleteness() { // calculates and updates profile progress bar
   $('progressPct').textContent = pct + '%';
   $('progressFill').style.width = pct + '%';
 }
-async function saveProfile() { // saves profile changes to user and IndexedDB
+async function saveProfile() { // saves profile changes to user and сервер
   const name = $('pfName').value.trim();
   if (!name) {
     toast('Укажите имя');
@@ -74,7 +73,6 @@ async function saveProfile() { // saves profile changes to user and IndexedDB
   }
   Object.assign(profileDraft, {
     name,
-    institution: INSTITUTION,
     campus: $('pfCampus').value,
     specialty: $('pfSpecialty').value.trim(),
     about: $('pfAbout').value.trim(),

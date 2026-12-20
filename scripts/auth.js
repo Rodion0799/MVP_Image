@@ -48,7 +48,6 @@ $('registerForm').addEventListener('submit', async (e) => {
       name: $('regName').value.trim(),
       email: $('regEmail').value.trim().toLowerCase(),
       password: $('regPassword').value,
-      institution: $('regInstitution').value,
       campus: $('regCampus').value,
       role,
       course: role === 'student' ? Number($('regCourse').value) : null,
