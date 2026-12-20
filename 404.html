@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>404 — SkillTeam.Team</title>
+  </head>
+  <body>
+    <svg class="goo-defs" aria-hidden="true">
+      <defs>
+        <filter id="gooFilter">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+          <feColorMatrix
+            in="blur"
+            mode="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"
+            result="goo"
+          />
+          <feBlend in="SourceGraphic" in2="goo" />
+        </filter>
+      </defs>
+    </svg>
+
+    <main class="notfound">
+      <div class="nf-card">
+        <div class="nf-mascot">
+          <span class="q q1" aria-hidden="true">?</span>
+          <span class="q q2" aria-hidden="true">?</span>
+          <span class="q q3" aria-hidden="true">?</span>
+          <svg viewBox="0 0 120 110" width="118" height="108" aria-hidden="true">
+            <circle cx="18" cy="46" r="16" fill="#8a5a3b" />
+            <circle cx="102" cy="46" r="16" fill="#8a5a3b" />
+            <circle cx="18" cy="46" r="9" fill="#c98f63" />
+            <circle cx="102" cy="46" r="9" fill="#c98f63" />
+            <circle cx="60" cy="52" r="40" fill="#8a5a3b" />
+            <ellipse cx="60" cy="60" rx="30" ry="28" fill="#e8b98d" />
+            <circle cx="48" cy="50" r="10" fill="#fff" />
+            <circle cx="72" cy="50" r="10" fill="#fff" />
+            <circle cx="48" cy="52" r="4.6" fill="#2b1a10" />
+            <circle cx="72" cy="52" r="4.6" fill="#2b1a10" />
+            <ellipse cx="60" cy="66" rx="5" ry="4" fill="#8a5a3b" />
+            <!-- грустный ротик вместо улыбки -->
+            <path
+              d="M50 80 q10 -7 20 0"
+              stroke="#8a5a3b"
+              stroke-width="3"
+              fill="none"
+              stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="nf-code" data-text="404" aria-hidden="true">404</div>
+        <h1 class="nf-title">Такой страницы нет в реестре</h1>
+        <p class="nf-desc">
+          Похоже, ссылка устарела или группа ещё не создала проект.
+          Обезьянка тоже не понимает, куда идти.
+        </p>
+
+        <!-- декор .venom и .btn-label добавляет initVenom() из venom.js -->
+        <div class="nf-actions">
+          <a class="btn btn-primary" href="/">На главную</a>
+          <button class="btn btn-secondary" id="nfBack" type="button">← Назад</button>
+        </div>
+
+        <nav class="nf-links" aria-label="Разделы">
+          <div class="cat">Или загляни в</div>
+          <div class="row">
+            <a class="nf-link" href="/#people"><span class="hash">#</span>люди</a>
+            <a class="nf-link" href="/#projects"><span class="hash">#</span>проекты</a>
+            <a class="nf-link" href="/#teams"><span class="hash">#</span>мои-команды</a>
+            <a class="nf-link" href="/#profile"><span class="hash">#</span>моё-резюме</a>
+          </div>
+        </nav>
+      </div>
+    </main>
+  </body>
+</html>

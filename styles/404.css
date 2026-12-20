@@ -1,0 +1,224 @@
+/* 404 page. Общие переменные, .btn/.venom, .goo-defs и keyframes (blob, bob, cardIn)
+   берутся из style.css и buttons.css — здесь только то, что нужно этой странице. */
+
+html {
+  background: #1e1f22; /* на случай overscroll/резинки на мобильных */
+}
+
+.notfound {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(140, 151, 255, 0.35), transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(35, 165, 90, 0.22), transparent 45%),
+    linear-gradient(155deg, #5865f2 0%, #404eed 42%, #1b1c1f 100%);
+}
+.notfound::before,
+.notfound::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: blob 14s ease-in-out infinite;
+}
+.notfound::before {
+  width: 340px;
+  height: 340px;
+  background: #7984ff;
+  top: -80px;
+  left: -60px;
+}
+.notfound::after {
+  width: 300px;
+  height: 300px;
+  background: #23a55a;
+  bottom: -90px;
+  right: -70px;
+  animation-delay: -6s;
+}
+
+/* карточка */
+.nf-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  padding: 36px 32px 32px;
+  text-align: center;
+  background: var(--main);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: cardIn 0.6s ease both;
+}
+
+/* обезьянка и вопросительные знаки */
+.nf-mascot {
+  position: relative;
+  display: block; /* inline-block ставил обезьянку и «404» в одну строку */
+  width: fit-content;
+  margin: 0 auto;
+  animation: bob 3.4s ease-in-out infinite;
+}
+.nf-mascot svg {
+  display: block; /* иначе под inline-svg остаётся зазор от baseline */
+}
+.nf-mascot .q {
+  position: absolute;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  color: #c7d2ff;
+  opacity: 0.5;
+  pointer-events: none;
+  animation: nfFloatQ 2.6s ease-in-out infinite;
+}
+.nf-mascot .q1 { top: -4px; left: -16px; }
+.nf-mascot .q2 { top: 10px; right: -20px; font-size: 16px; animation-delay: 0.5s; }
+.nf-mascot .q3 { bottom: 2px; left: 2px; font-size: 14px; animation-delay: 1s; }
+@keyframes nfFloatQ {
+  0%, 100% { transform: translateY(0) rotate(-4deg); opacity: 0.5; }
+  50% { transform: translateY(-8px) rotate(6deg); opacity: 1; }
+}
+
+/* «404» с глитчем */
+.nf-code {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: 18px auto 8px;
+  font-size: 84px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--text-strong);
+  text-shadow: 0 4px 26px rgba(120, 134, 255, 0.45);
+}
+.nf-code::before,
+.nf-code::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0; /* слои видны только в момент глитча */
+  text-shadow: none;
+  pointer-events: none;
+}
+.nf-code::before {
+  color: var(--blurple);
+  clip-path: inset(0 0 55% 0);
+  animation: nfGlitch1 2.4s infinite steps(1);
+}
+.nf-code::after {
+  color: var(--fuchsia);
+  clip-path: inset(55% 0 0 0);
+  animation: nfGlitch2 2.4s infinite steps(1);
+}
+@keyframes nfGlitch1 {
+  0%, 92%, 100% { transform: translate(0); opacity: 0; }
+  93% { transform: translate(-3px, 1px); opacity: 0.8; }
+  96% { transform: translate(3px, -1px); opacity: 0.8; }
+  99% { transform: translate(-2px, 0); opacity: 0.6; }
+}
+@keyframes nfGlitch2 {
+  0%, 92%, 100% { transform: translate(0); opacity: 0; }
+  94% { transform: translate(3px, 1px); opacity: 0.8; }
+  97% { transform: translate(-3px, -1px); opacity: 0.8; }
+  99% { transform: translate(2px, 0); opacity: 0.6; }
+}
+
+.nf-title {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-strong);
+  text-wrap: balance;
+}
+.nf-desc {
+  max-width: 380px;
+  margin: 0 auto 24px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* быстрые ссылки */
+.nf-links {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+.nf-links .cat {
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.nf-links .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.nf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--embed);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.nf-link:hover,
+.nf-link:focus-visible {
+  background: var(--hover);
+  border-color: var(--blurple);
+  transform: translateY(-1px);
+  outline: none;
+}
+.nf-link .hash {
+  color: var(--text-faint);
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .nf-card { padding: 28px 20px 24px; }
+  .nf-code { font-size: 64px; }
+  .nf-actions .btn { flex: 1 1 140px; }
+  .nf-link { flex: 1 1 calc(50% - 8px); justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notfound::before,
+  .notfound::after,
+  .nf-card,
+  .nf-mascot,
+  .nf-mascot .q,
+  .nf-code::before,
+  .nf-code::after { animation: none; }
+  .nf-mascot .q { opacity: 0.8; }
+}
