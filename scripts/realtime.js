@@ -12,7 +12,14 @@ function startRealtime() {
       try {
         await loadAll();
         if (currentUser) currentUser = userById(currentUser.id) || currentUser;
-        if (typeof refreshUI === 'function') refreshUI();
+        updateBadge();
+        updateNotifBadge();
+        updateDbInfo();
+        if (activeTab === 'dialogs' && typeof updateDialogRows === 'function') {
+          updateDialogRows();
+        } else if (typeof refreshUI === 'function') {
+          refreshUI();
+        }
         const chatBox = document.getElementById('chatMessages');
         const chatWith = openDmWith || (chatBox && chatBox.dataset.with);
         if (chatWith && typeof renderDirectMessages === 'function') {

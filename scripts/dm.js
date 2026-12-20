@@ -33,7 +33,7 @@ function renderDialogs() { // renders list of active DM conversations
   }
   $('dialogsList').innerHTML = list.map(({ user, last }) => {
       const unread = myDms().filter((m) => m.recipientId === currentUser.id && m.authorId === user.id && !m.read).length;
-      return `<div class="dialog-row" onclick="openDirectChat('${user.id}')">
+      return `<div class="dialog-row" data-user="${user.id}" onclick="openDirectChat('${user.id}')">
             <div class="avatar">${esc(initials(user.name))}</div>
             <div class="dialog-body">
                 <div class="dialog-name">${esc(user.name)}</div>
@@ -45,6 +45,39 @@ function renderDialogs() { // renders list of active DM conversations
             </div>
         </div>`;
     }).join('');
+}
+
+function updateDialogRows() { // refreshes DM list in place, without rebuilding the DOM
+  const list = dmPartners();
+  const root = $('dialogsList');
+  if (!root) return;
+  if (root.querySelectorAll('.dialog-row').length !== list.length) {
+    renderDialogs();
+    return;
+  }
+  list.forEach(({ user, last }) => {
+    const row = root.querySelector(`.dialog-row[data-user="${user.id}"]`);
+    if (!row) return;
+    const lastEl = row.querySelector('.dialog-last');
+    const timeEl = row.querySelector('.dialog-time');
+    if (lastEl) lastEl.textContent = last.text;
+    if (timeEl) timeEl.textContent = fmtTime(last.createdAt);
+    const meta = row.querySelector('.dialog-meta');
+    let badge = meta && meta.querySelector('.dialog-unread');
+    const unread = myDms().filter(
+      (m) => m.recipientId === currentUser.id && m.authorId === user.id && !m.read
+    ).length;
+    if (unread) {
+      if (!badge && meta) {
+        badge = document.createElement('span');
+        badge.className = 'dialog-unread';
+        meta.appendChild(badge);
+      }
+      if (badge) badge.textContent = unread;
+    } else if (badge) {
+      badge.remove();
+    }
+  });
 }
 
 async function openDirectChat(userId) { // opens DM modal and marks messages as read
