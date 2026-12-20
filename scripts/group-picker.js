@@ -69,4 +69,7 @@
     e.preventDefault();
     pick(Number(option.dataset.i));
   });
+  document.addEventListener('mousedown', (e) => {
+    if (!input.contains(e.target) && !e.target.closest('.skill-option')) close();
+  });
 })();

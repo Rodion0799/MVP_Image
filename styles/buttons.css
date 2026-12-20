@@ -362,8 +362,48 @@
 .textarea::placeholder {
   color: var(--text-faint);
 }
-.input[readonly] {
+
+.input[readonly],
+input.input[readonly] {
+  background: #1e1e24;
+  border-color: #2a2a35;
+  color: #8a8a9a;
+  cursor: not-allowed;
+  opacity: 0.85;
+  caret-color: transparent;
+}
+
+.input[readonly]:focus,
+.input[readonly]:hover {
+  border-color: #2a2a35;
+  box-shadow: none;
+}
+
+.field-wrapper.readonly::after {
+  content: "🔒";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.field-wrapper {
+  position: relative;
+}
+
+.input:disabled {
+  background: var(--panel);
+  border-color: var(--border);
   color: var(--text-muted);
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.9;
+}
+.input:disabled:hover {
+  border-color: var(--border);
 }
 .textarea {
   resize: vertical;
