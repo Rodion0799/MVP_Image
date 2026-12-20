@@ -127,36 +127,9 @@
               </div>
             </div>
             <div class="field" id="regGroupWrap">
-                  <label>Номер группы</label>
-                  <input class="input" id="regGroup" list="groupList" placeholder="ИСП-21" autocomplete="off">
-                  <div class="hint" id="regGroupHint">Например: ИСП-21. Проверяем по реестру групп колледжа.</div>
-            </div>
-
-            <div class="field-row">
-              <div class="field" id="regCourseWrap">
-                <label>Курс</label>
-                <select class="select" id="regCourse">
-                  <option value="1">1 курс</option>
-                  <option value="2">2 курс</option>
-                  <option value="3">3 курс</option>
-                  <option value="4">4 курс</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Корпус</label>
-                <select class="select" id="regCampus">
-                  <option value="">Определяется по группе</option>
-                  <option value="Бирюлево">Бирюлево</option>
-                  <option value="Миллионщика">Миллионщика</option>
-                  <option value="Колледж Дизайна">Колледж Дизайна</option>
-                  <option value="Судостроительная">Судостроительная</option>
-                  <option value="Вернадского">Вернадского</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label>Специальность</label>
-              <input class="input" type="text" id="regSpecialty" placeholder="Заполнится по группе">
+              <label>Номер группы</label>
+              <input class="input" id="regGroup" placeholder="Например: 1РУП-4" autocomplete="off">
+              <div class="hint" id="regGroupHint">Выберите группу из реестра. Курс и специальность заполнятся автоматически.</div>
             </div>
             <button class="btn btn-primary btn-block" type="submit">Создать аккаунт</button>
           </form>
@@ -422,15 +395,15 @@
                   <input class="input" id="pfName" />
                 </div>
 
+                <div class="field">
+                  <label>Номер группы</label>
+                  <input class="input" id="pfGroup" readonly />
+                </div>
+
                 <div class="field-row">
                   <div class="field" id="pfCourseWrap">
                     <label>Курс</label>
-                    <select class="select" id="pfCourse">
-                      <option value="1">1 курс</option>
-                      <option value="2">2 курс</option>
-                      <option value="3">3 курс</option>
-                      <option value="4">4 курс</option>
-                    </select>
+                    <input class="input" id="pfCourse" readonly />
                   </div>
                   <div class="field">
                     <label>Корпус</label>
@@ -440,7 +413,8 @@
 
                 <div class="field">
                   <label>Специальность</label>
-                  <input class="input" id="pfSpecialty" />
+                  <input class="input" id="pfSpecialty" readonly />
+                  <div class="hint">Заполняется по номеру группы.</div>
                 </div>
 
                 <div class="field">

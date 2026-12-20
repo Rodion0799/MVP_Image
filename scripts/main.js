@@ -6,7 +6,9 @@ import '../styles/direct.css';
 import '../styles/polish.css';
 
 import './config.js';
+import './groups.js';
 import './utils.js';
+import './group-picker.js';
 import './dropdown.js';
 import './validation.js';
 import './api-db.js';

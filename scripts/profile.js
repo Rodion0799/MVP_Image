@@ -1,15 +1,12 @@
 function openProfile() { // clones user into draft and fills form
   profileDraft = JSON.parse(JSON.stringify(currentUser));
   $('pfName').value = profileDraft.name;
+  $('pfGroup').value = profileDraft.group || '';
+  $('pfCourse').value = `${profileDraft.course || ''} курс`;
   $('pfSpecialty').value = profileDraft.specialty || '';
   $('pfAbout').value = profileDraft.about || '';
-  $('pfCampus').value = profileDraft.campus || CAMPUSES[0];
+  $('pfCampus').value = profileDraft.campus || '';
   if (window.syncSelect) syncSelect('pfCampus');
-  $('pfCourseWrap').classList.toggle('hidden', profileDraft.role === 'teacher');
-  if (profileDraft.role === 'student') {
-    $('pfCourse').value = String(profileDraft.course || 1);
-    if (window.syncSelect) syncSelect('pfCourse');
-  }
   renderDraftTags();
   updateDbInfo();
 }
@@ -92,13 +89,13 @@ async function saveProfile() { // saves profile changes to user and сервер
     toast('Укажите имя');
     return;
   }
+  const info = profileDraft.group ? parseGroup(profileDraft.group) : null;
   Object.assign(profileDraft, {
     name,
     campus: $('pfCampus').value,
-    specialty: $('pfSpecialty').value.trim(),
     about: $('pfAbout').value.trim(),
+    ...(info ? { course: info.course, specialty: info.specialty } : {}),
   });
-  if (profileDraft.role === 'student') profileDraft.course = Number($('pfCourse').value);
   const u = userById(currentUser.id);
   Object.assign(u, profileDraft);
   currentUser = u;

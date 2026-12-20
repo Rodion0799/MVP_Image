@@ -30,7 +30,6 @@ async function loadSession() {
 
 function populateCampusSelects() {
   const opts = CAMPUSES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-  $('regCampus').innerHTML = opts;
   $('pfCampus').innerHTML = opts;
   $('peopleCampusFilter').innerHTML = '<option value="">Все корпуса</option>' + opts;
   $('projCampusFilter').innerHTML = '<option value="">Все корпуса</option>' + opts;

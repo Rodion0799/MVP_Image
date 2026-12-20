@@ -10,11 +10,7 @@ function switchAuthTab(t) {
   setGaze(0, false);
 }
 
-document.querySelectorAll('input[name="regRole"]').forEach((r) =>
-  r.addEventListener('change', () => {
-    $('regCourseWrap').classList.toggle('hidden', document.querySelector('input[name="regRole"]:checked').value === 'teacher');
-  })
-);
+
 
 async function authRequest(path, payload) {
   return apiRequest(path, {
@@ -43,16 +39,22 @@ $('loginForm').addEventListener('submit', async (e) => {
 $('registerForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const role = document.querySelector('input[name="regRole"]:checked').value;
+  const group = $('regGroup').value.trim();
+  if (!GROUPS.includes(group)) {
+    toast('Выберите группу из списка');
+    return;
+  }
+  const info = parseGroup(group);
   try {
     const user = await authRequest('/api/auth/register', {
       name: $('regName').value.trim(),
       email: $('regEmail').value.trim().toLowerCase(),
       password: $('regPassword').value,
-      campus: $('regCampus').value,
+      campus: '',
       role,
-      course: role === 'student' ? Number($('regCourse').value) : null,
-      specialty: $('regSpecialty').value.trim(),
-      group: $('regGroup').value.trim(),
+      course: info.course,
+      specialty: info.specialty,
+      group,
     });
     currentUser = user;
     await loadAll();
