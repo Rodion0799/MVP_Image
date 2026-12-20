@@ -14,6 +14,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"path"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -170,6 +171,10 @@ func rateLimited(next http.HandlerFunc) http.HandlerFunc {
 func staticFiles(dir string) http.Handler {
 	fs := http.FileServer(http.Dir(dir))
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if (r.Method == http.MethodGet || r.Method == http.MethodHead) && !staticExists(dir, r.URL.Path) {
+			serveNotFound(w, r, dir)
+			return
+		}
 		if strings.HasPrefix(r.URL.Path, "/scripts/") || strings.HasPrefix(r.URL.Path, "/styles/") {
 			w.Header().Set("Cache-Control", "public, max-age=3600")
 		} else {
@@ -177,6 +182,35 @@ func staticFiles(dir string) http.Handler {
 		}
 		fs.ServeHTTP(w, r)
 	})
+}
+
+// staticExists reports whether urlPath maps to a file (or a directory with index.html) inside dir.
+func staticExists(dir, urlPath string) bool {
+	full := filepath.Join(dir, filepath.FromSlash(path.Clean("/"+urlPath)))
+	info, err := os.Stat(full)
+	if err != nil {
+		return false
+	}
+	if info.IsDir() {
+		_, err = os.Stat(filepath.Join(full, "index.html"))
+		return err == nil
+	}
+	return true
+}
+
+// serveNotFound answers with the branded 404.html (status 404), or plain text if the file is absent.
+func serveNotFound(w http.ResponseWriter, r *http.Request, dir string) {
+	page, err := os.ReadFile(filepath.Join(dir, "404.html"))
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-cache")
+	w.WriteHeader(http.StatusNotFound)
+	if r.Method != http.MethodHead {
+		_, _ = w.Write(page)
+	}
 }
 
 /* ---------- live updates (SSE) ---------- */
