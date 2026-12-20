@@ -1,15 +1,21 @@
-// LocalDB-compatible adapter that talks to the SQLite dev server (server/main.go)
+// LocalDB-compatible adapter that talks to the Go/PostgreSQL service
 const ApiDB = (() => {
   const STORES = ['users', 'projects', 'applications', 'notifications', 'messages'];
   const BASE = (typeof API_BASE !== 'undefined' ? API_BASE : '') + '/api';
-  let mode = 'SQLite';
+  let mode = 'PostgreSQL';
 
   async function request(path, options = {}) {
     const res = await fetch(BASE + path, {
       headers: { 'Content-Type': 'application/json' },
       ...options,
     });
-    if (!res.ok) throw new Error(`API ${res.status}: ${path}`);
+    if (!res.ok) {
+      let reason = '';
+      try {
+        reason = (await res.json()).error || '';
+      } catch {}
+      throw new Error(`API ${res.status}: ${path}${reason ? ' — ' + reason : ''}`);
+    }
     return res.status === 204 ? null : res.json();
   }
 
@@ -17,7 +23,7 @@ const ApiDB = (() => {
     STORES,
     async open() {
       await request('/me');
-      mode = 'SQLite (API)';
+      mode = 'PostgreSQL (API)';
       return mode;
     },
     getAll(store) {

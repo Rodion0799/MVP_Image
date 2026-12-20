@@ -16,6 +16,7 @@ import './venom.js';
 import './monkey.js';
 import './modal.js';
 import './api.js';
+import './realtime.js';
 import './auth.js';
 import './navigation.js';
 import './notifications.js';

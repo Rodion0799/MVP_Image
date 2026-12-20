@@ -34,6 +34,10 @@ var (
 		sync.Mutex
 		m map[string]*loginAttempt
 	}{m: map[string]*loginAttempt{}}
+	subscribers = struct {
+		sync.Mutex
+		clients map[chan string]bool
+	}{clients: map[chan string]bool{}}
 )
 
 type loginAttempt struct {
@@ -97,6 +101,7 @@ func main() {
 	mux.HandleFunc("/api/auth/register", withMiddlewares(rateLimited(register)))
 	mux.HandleFunc("/api/auth/login", withMiddlewares(rateLimited(login)))
 	mux.HandleFunc("/api/auth/logout", withMiddlewares(logout))
+	mux.HandleFunc("/api/events", withMiddlewares(withAuth(sseHandler)))
 	mux.Handle("/api/", withMiddlewares(withAuth(apiRouter)))
 	files := staticFiles(staticDir)
 	mux.Handle("/", withMiddlewares(files.ServeHTTP))
@@ -172,6 +177,62 @@ func staticFiles(dir string) http.Handler {
 		}
 		fs.ServeHTTP(w, r)
 	})
+}
+
+/* ---------- live updates (SSE) ---------- */
+
+func broadcast(store string) {
+	payload, _ := json.Marshal(map[string]string{
+		"type": "changed", "store": store, "at": nowISO(),
+	})
+	subscribers.Lock()
+	for ch := range subscribers.clients {
+		select {
+		case ch <- string(payload):
+		default:
+		}
+	}
+	subscribers.Unlock()
+}
+
+func sseHandler(w http.ResponseWriter, r *http.Request) {
+	flusher, ok := w.(http.Flusher)
+	if !ok {
+		fail(w, http.StatusInternalServerError, "streaming unsupported")
+		return
+	}
+	w.Header().Set("Content-Type", "text/event-stream; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-cache")
+	w.Header().Set("Connection", "keep-alive")
+	w.Header().Set("X-Accel-Buffering", "no")
+	w.WriteHeader(http.StatusOK)
+	_, _ = fmt.Fprint(w, ": connected\n\n")
+	flusher.Flush()
+
+	ch := make(chan string, 16)
+	subscribers.Lock()
+	subscribers.clients[ch] = true
+	subscribers.Unlock()
+	defer func() {
+		subscribers.Lock()
+		delete(subscribers.clients, ch)
+		subscribers.Unlock()
+	}()
+
+	ticker := time.NewTicker(25 * time.Second)
+	defer ticker.Stop()
+	for {
+		select {
+		case msg := <-ch:
+			_, _ = fmt.Fprintf(w, "data: %s\n\n", msg)
+			flusher.Flush()
+		case <-ticker.C:
+			_, _ = fmt.Fprint(w, ": ping\n\n")
+			flusher.Flush()
+		case <-r.Context().Done():
+			return
+		}
+	}
 }
 
 /* ---------- helpers ---------- */
@@ -453,6 +514,7 @@ func apiRouter(w http.ResponseWriter, r *http.Request) {
 			fail(w, http.StatusInternalServerError, err.Error())
 			return
 		}
+		broadcast(store)
 		writeJSON(w, http.StatusOK, map[string]string{"ok": "true", "id": id})
 	case http.MethodDelete:
 		existing, existed := getRecord(store, id)
@@ -461,6 +523,7 @@ func apiRouter(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		_, _ = db.Exec(`DELETE FROM records WHERE store = $1 AND id = $2`, store, id)
+		broadcast(store)
 		w.WriteHeader(http.StatusNoContent)
 	default:
 		fail(w, http.StatusMethodNotAllowed, "метод не поддерживается")

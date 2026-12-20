@@ -67,6 +67,7 @@ async function logout() {
   try {
     await apiRequest('/api/auth/logout', { method: 'POST' });
   } catch {}
+  stopRealtime();
   currentUser = null;
   users = projects = applications = notifications = messages = [];
   $('app').classList.remove('active');
@@ -86,4 +87,5 @@ function enterApp() {
   updateDbInfo();
   window.scrollTo({ top: 0 });
   updateDmBadge();
+  startRealtime();
 }
