@@ -3,7 +3,7 @@ FROM oven/bun:1-alpine AS frontend
 WORKDIR /web
 COPY package.json bun.lock* ./
 RUN bun install --frozen-lockfile
-COPY rspack.config.js global-loader.js index.html ./
+COPY rspack.config.js global-loader.js index.html 404.html ./
 COPY styles ./styles
 COPY scripts ./scripts
 RUN bun run build
