@@ -47,7 +47,7 @@ function renderDialogs() { // renders list of active DM conversations
     }).join('');
 }
 
-function openDirectChat(userId) { // opens DM modal and marks messages as read
+async function openDirectChat(userId) { // opens DM modal and marks messages as read
   const u = userById(userId);
   if (!u) {
     toast('Пользователь не найден');
@@ -59,10 +59,14 @@ function openDirectChat(userId) { // opens DM modal and marks messages as read
   }
   openDmWith = userId;
   const toMark = messages.filter((m) => m.dmKey === dmKeyOf(currentUser.id, userId) && m.recipientId === currentUser.id && !m.read); // mark as read
-  toMark.forEach((m) => {
+  for (const m of toMark) {
     m.read = true;
-    dbPut('messages', m);
-  });
+    try {
+      await dbPut('messages', m);
+    } catch (err) {
+      toast(err.message);
+    }
+  }
   updateDmBadge();
   openModal(`
         <div class="modal-head">
@@ -71,7 +75,7 @@ function openDirectChat(userId) { // opens DM modal and marks messages as read
             <div class="modal-sub">${esc(roleLabel(u))} · ${esc(campusOf(u))}</div>
         </div>
         <div class="modal-body">
-            <div class="chat-box" id="chatMessages"></div>
+            <div class="chat-box" id="chatMessages" data-with="${u.id}"></div>
             <div class="chat-input-row">
                 <input class="input" id="chatInput" placeholder="Написать сообщение..."
                     onkeydown="if(event.key==='Enter'){event.preventDefault();sendDirect('${u.id}')}">
@@ -122,8 +126,14 @@ async function sendDirect(userId) { // saves new DM to сервер and notifies
     createdAt: new Date().toISOString(),
   };
   messages.push(m);
-  await dbPut('messages', m);
   input.value = '';
-  renderDirectMessages(userId);
-  await notify(userId, 'dm', `${currentUser.name} написал вам: ${text.slice(0, 60)}${text.length > 60 ? '…' : ''}`, {dmWith: currentUser.id});
+  renderDirectMessages(userId); // show immediately, before the server round-trip
+  try {
+    await dbPut('messages', m);
+    await notify(userId, 'dm', `${currentUser.name} написал вам: ${text.slice(0, 60)}${text.length > 60 ? '…' : ''}`, {dmWith: currentUser.id});
+  } catch (err) {
+    messages = messages.filter((x) => x.id !== m.id);
+    renderDirectMessages(userId);
+    toast(err.message);
+  }
 }

@@ -13,8 +13,10 @@ function startRealtime() {
         await loadAll();
         if (currentUser) currentUser = userById(currentUser.id) || currentUser;
         if (typeof refreshUI === 'function') refreshUI();
-        if (openDmWith && typeof renderDirectMessages === 'function') {
-          const key = dmKeyOf(currentUser.id, openDmWith);
+        const chatBox = document.getElementById('chatMessages');
+        const chatWith = openDmWith || (chatBox && chatBox.dataset.with);
+        if (chatWith && typeof renderDirectMessages === 'function') {
+          const key = dmKeyOf(currentUser.id, chatWith);
           const unread = messages.filter(
             (m) => m.dmKey === key && m.recipientId === currentUser.id && !m.read
           );
@@ -24,7 +26,7 @@ function startRealtime() {
               await dbPut('messages', m);
             } catch {}
           }
-          renderDirectMessages(openDmWith);
+          renderDirectMessages(chatWith);
           updateDmBadge();
         }
       } catch (err) {

@@ -14,8 +14,10 @@ $('modalOverlay').addEventListener('click', (e) => { // closes modal on backdrop
   if (e.target === $('modalOverlay')) closeModal();
 });
 document.addEventListener('keydown', (e) => { // closes modal on Escape key
-  if (e.key === 'Escape') closeModal();
-  openDmWith = null;
+  if (e.key === 'Escape') {
+    closeModal();
+    openDmWith = null;
+  }
 });
 
 let toastTimer = null;
