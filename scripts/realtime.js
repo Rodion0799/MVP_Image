@@ -21,7 +21,7 @@ function startRealtime() {
           refreshUI();
         }
         const chatBox = document.getElementById('chatMessages');
-        const chatWith = openDmWith || (chatBox && chatBox.dataset.with);
+        const chatWith = chatBox && chatBox.dataset.with;
         if (chatWith && typeof renderDirectMessages === 'function') {
           const key = dmKeyOf(currentUser.id, chatWith);
           const unread = messages.filter(

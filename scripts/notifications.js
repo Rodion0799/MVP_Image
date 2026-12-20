@@ -36,6 +36,20 @@ async function readNotif(id) { // marks notification read and navigates to targe
     switchTab('responses');
   } else switchTab('teams');
 }
+async function clearDmNotifications(userId) { // removes DM notifications from a specific person
+  const toClear = notifications.filter(
+    (n) => n.userId === currentUser.id && n.type === 'dm' && n.dmWith === userId
+  );
+  if (!toClear.length) return;
+  for (const n of toClear) {
+    try {
+      await dbDel('notifications', n.id);
+    } catch {}
+  }
+  const ids = new Set(toClear.map((n) => n.id));
+  notifications = notifications.filter((n) => !ids.has(n.id));
+  updateNotifBadge();
+}
 async function markAllRead() { // marks all user notifications as read
   for (const n of notifications.filter((x) => x.userId === currentUser.id && !x.read)) {
     n.read = true;

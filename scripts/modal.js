@@ -9,6 +9,7 @@ function closeModal() { // closes modal overlay and clears content
   $('modalOverlay').classList.remove('open');
   $('modalBox').innerHTML = '';
   document.body.classList.remove('modal-open');
+  openDmWith = null;
 }
 $('modalOverlay').addEventListener('click', (e) => { // closes modal on backdrop click
   if (e.target === $('modalOverlay')) closeModal();

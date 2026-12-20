@@ -101,6 +101,7 @@ async function openDirectChat(userId) { // opens DM modal and marks messages as 
     }
   }
   updateDmBadge();
+  await clearDmNotifications(userId);
   openModal(`
         <div class="modal-head">
             <button class="modal-close" onclick="closeModal()">&times;</button>
