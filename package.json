@@ -1,0 +1,14 @@
+{
+  "name": "mvp_image",
+  "private": true,
+  "scripts": {
+    "dev": "rspack dev",
+    "build": "rspack build"
+  },
+  "devDependencies": {
+    "@rspack/cli": "^2.3.7",
+    "@rspack/core": "^2.3.7",
+    "@rspack/dev-server": "^2.2.3",
+    "script-loader": "^0.7.2"
+  }
+}
