@@ -1,57 +1,67 @@
 # SkillTeam service
 
-Go-сервер: отдаёт сайт, хранит все данные в PostgreSQL, проверяет авторизацию и права доступа. Браузерные хранилища и демо-боты удалены.
+Go-сервер: REST API + PostgreSQL + раздача собранного фронтенда (Rspack). Браузерные хранилища и демо-боты удалены.
 
 ## Переменные окружения
 
 | Переменная | По умолчанию | Назначение |
 | --- | --- | --- |
-| `DATABASE_URL` | — | **обязательна**. `postgres://user:pass@host:5432/db?sslmode=require` |
+| `DATABASE_URL` | — | **обязательна**: `postgres://user:pass@host:5432/db?sslmode=require` |
 | `PORT` | `8080` | порт HTTP-сервера |
 | `HOST` | `0.0.0.0` | адрес прослушивания |
-| `ALLOWED_ORIGIN` | `''` | точный origin фронтенда, если он на другом домене; пусто = только same-origin |
+| `ALLOWED_ORIGIN` | `''` | точный origin фронтенда, если он на другом домене |
 
-При старте автоматически создаются таблицы `records`, `credentials`, `sessions` и индексы.
+Таблицы `records`, `credentials`, `sessions` создаются автоматически.
 
-## Локальный запуск
-
-Нужна доступная PostgreSQL. Затем:
-
-```powershell
-$env:DATABASE_URL='postgres://skillteam:password@localhost:5432/skillteam?sslmode=disable'
-go mod tidy
-go run .
-```
-
-Открой http://localhost:8080 и зарегистрируй первого пользователя.
-
-## Хостинг (Docker Compose)
+## Продакшн (рекомендуется)
 
 Из корня проекта:
 
 ```bash
-cp .env.example .env    # обязательно замени POSTGRES_PASSWORD
+cp .env.example .env
+# обязательно замени POSTGRES_PASSWORD
 docker compose up --build -d
 ```
 
-Поднимаются PostgreSQL и приложение. База живёт в volume `pgdata`, сайт — на `8080`. Проверка работоспособности: `GET /api/health`.
+Docker Compose:
+1. на Bun+Rspack собирает `dist/`;
+2. на Go компилирует сервер;
+3. в финальном образе сервер раздаёт `dist/` и подключается к PostgreSQL.
 
-Перед публикацией в интернет:
-- поставь reverse proxy с HTTPS (Nginx/Caddy) и проксируй `X-Forwarded-Proto` — от этого зависит `Secure` у cookie;
-- задай надёжный `POSTGRES_PASSWORD` в `.env`;
-- если фронтенд на другом домене, укажи `ALLOWED_ORIGIN`.
+Проверка: `GET /api/health`.
+
+## Локальная разработка
+
+Фронтенд теперь собирается через Rspack, поэтому просто `go run .` из корня покажет страницу без стилей и скриптов — в `index.html` нет`<link>`/`<script>`, они добавляются сборкой в `dist/index.html`.
+
+Вариант 1 — dev-сервер Rspack (рекомендуется):
+
+```powershell
+# терминал 1 — API
+cd server
+$env:DATABASE_URL='postgres://skillteam:pass@localhost:5432/skillteam?sslmode=disable'
+go run .
+
+# терминал 2 — фронтенд
+cd ..
+bun install
+bun run dev
+```
+
+Dev-сервер поднимается на `http://localhost:3000` и проксирует `/api` на `http://localhost:8080` (`rspack.config.js`).
+
+Вариант 2 — собрать и отдать вручную:
+
+```bash
+bun install
+bun run build
+# скопируй содержимое dist/ в папку, из которой запущен сервер, рядом с index.html
+```
 
 ## Авторизация
 
-- `POST /api/auth/register` — `{name, email, password, institution, campus, role, course, specialty, group}`
-- `POST /api/auth/login` — `{email, password}`
-- `POST /api/auth/logout`
-- `GET /api/me` — текущий пользователь
-
-Пароли хешируются bcrypt. Сессия — httpOnly + SameSite cookie, хеш токена лежит в `sessions`. Ограничение на перебор: 20 попыток с IP за 10 минут.
+`POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/me`. Пароли — bcrypt, сессия — httpOnly cookie, лимит 20 попыток с IP за 10 минут.
 
 ## Данные
 
-`GET /api/state` возвращает только доступное пользователю: пользователи и проекты — все; отклики — свои, по своим проектам и принятые; уведомления — только свои; сообщения — свои и чаты своих команд.
-
-Изменения проверяют права: проект меняет автор, отклик — его автор или автор проекта, личные сообщения — только участники, профиль — только владелец.
+`GET /api/state` возвращает только доступное пользователю. Все изменения проверяют права на сервере.
