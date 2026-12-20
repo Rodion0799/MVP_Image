@@ -29,5 +29,6 @@ import './workspace.js';
 import './teams.js';
 import './dm.js';
 import './profile.js';
+import './skills.js';
 import './data.js';
 import './script.js';

@@ -25,22 +25,43 @@ function renderDraftTags() { // renders skills, interests and achievements tags
   });
   updateCompleteness();
 }
-function addDraftTag(kind) { // adds new tag to profile draft
+async function persistDraft() { // saves profile draft to the server
+  const u = userById(currentUser.id);
+  if (!u) return;
+  Object.assign(u, profileDraft);
+  currentUser = u;
+  try {
+    await dbPut('users', u);
+  } catch (err) {
+    toast(err.message);
+  }
+}
+async function addDraftTag(kind) { // adds new tag to profile draft
   const inputId = {
     skills: 'pfSkillInput',
     interests: 'pfInterestInput',
     achievements: 'pfAchInput',
   }[kind];
-  const v = $(inputId).value.trim();
+  let v = $(inputId).value.trim();
   if (!v) return;
+  if (kind === 'skills') {
+    const exact = IT_SKILLS.find((s) => s.toLowerCase() === v.toLowerCase());
+    if (!exact) {
+      toast('Выберите навык из списка');
+      return;
+    }
+    v = exact;
+  }
   if (!profileDraft[kind]) profileDraft[kind] = [];
   if (!profileDraft[kind].includes(v)) profileDraft[kind].push(v);
   $(inputId).value = '';
   renderDraftTags();
+  await persistDraft();
 }
-function removeDraftTag(kind, i) { // removes tag from profile draft
+async function removeDraftTag(kind, i) { // removes tag from profile draft
   profileDraft[kind].splice(i, 1);
   renderDraftTags();
+  await persistDraft();
 }[
   ['pfSkillInput', 'skills'],
   ['pfInterestInput', 'interests'],
@@ -48,7 +69,7 @@ function removeDraftTag(kind, i) { // removes tag from profile draft
 ].forEach(([id, kind]) => $(id).addEventListener('keydown', (e) => { // add tag on Enter key
     if (e.key === 'Enter') {
       e.preventDefault();
-      addDraftTag(kind);
+      if (kind !== 'skills') addDraftTag(kind);
     }
   })
 );
