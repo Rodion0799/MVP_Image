@@ -11,7 +11,7 @@ $('projOpenOnly').addEventListener('change', (e) => { // open status filter
   renderProjectsList();
 });
 function renderProjects() { // projects tab header
-  $('projectsSub').textContent = INSTITUTION + ' · все корпуса';
+  $('projectsSub').textContent = 'все корпуса';
   renderProjectsList();
 }
 function renderProjectsList() { // filters and renders project cards
@@ -181,7 +181,6 @@ async function submitProjectForm(e, pid) { // // saves new or updated project
     const p = {
       id: uid('p'),
       authorId: currentUser.id,
-      institution: INSTITUTION,
       campus: $('npCampus').value,
       type: $('npType').value,
       status: 'open',
@@ -237,7 +236,7 @@ function confirmDeleteProject(pid) { // delete confirmation modal
     <div class="modal-body"><p style="font-size:14px;color:var(--text-muted)">Будут удалены отклики, приглашения, чат и уведомления по проекту. Личная переписка сохранится.</p></div>
     <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Отмена</button><button class="btn btn-danger" onclick="deleteProject('${pid}')">Удалить</button></div>`);
 }
-async function deleteProject(pid) { // removes project and related data from IndexedDB
+async function deleteProject(pid) { // removes project and related data from сервер
   projects = projects.filter((p) => p.id !== pid);
   await dbDel('projects', pid);
   for (const a of applications.filter((x) => x.projectId === pid))

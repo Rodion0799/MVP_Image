@@ -41,8 +41,8 @@ const CHANNELS = {
 // for working with data
 const userById = (id) => users.find((u) => u.id === id);
 const projectById = (id) => projects.find((p) => p.id === id);
-const instUsers = () => users.filter((u) => u.institution === INSTITUTION);
-const instProjects = () => projects.filter((p) => p.institution === INSTITUTION);
+const instUsers = () => users.slice();
+const instProjects = () => projects.slice();
 const myProjects = () => projects.filter((p) => p.authorId === currentUser.id);
 const applyType = (a) => a.type || 'apply';
 const roleFilled = (pid, rid) => applications.filter((a) => a.projectId === pid && a.roleId === rid && a.status === 'accepted').length;

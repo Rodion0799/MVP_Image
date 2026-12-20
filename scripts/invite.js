@@ -19,7 +19,7 @@ function fillInviteRoles() { // populates free roles for selected project
   const free = p.roles.filter((r) => roleFilled(p.id, r.id) < r.needed);
   $('invRole').innerHTML = free.map((r) => `<option value="${r.id}">${esc(r.title)} (свободно ${r.needed - roleFilled(p.id, r.id)})</option>`).join('') || '<option value="">Нет свободных ролей</option>';
 }
-async function submitInvite(e, userId) { // saves invite to IndexedDB and notifies user
+async function submitInvite(e, userId) { // saves invite to сервер and notifies user
   e.preventDefault();
   const pid = $('invProject').value, rid = $('invRole').value;
   if (!rid) {

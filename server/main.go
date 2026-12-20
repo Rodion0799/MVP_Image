@@ -328,13 +328,10 @@ func register(w http.ResponseWriter, r *http.Request) {
 	id := "u_" + randomToken()[:12]
 	user := map[string]any{
 		"id": id, "name": name, "email": email,
-		"institution": str(body, "institution"), "campus": str(body, "campus"),
+		"campus": str(body, "campus"),
 		"role": str(body, "role"), "course": body["course"],
 		"specialty": str(body, "specialty"), "group": str(body, "group"),
 		"skills": []string{}, "interests": []string{}, "achievements": []string{}, "about": "",
-	}
-	if user["institution"] == "" {
-		user["institution"] = "IT.Москва"
 	}
 	if user["role"] == "" {
 		user["role"] = "student"

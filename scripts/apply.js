@@ -11,7 +11,7 @@ function openApply(pid, rid) { // opens role application modal
     </div><div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal()">Отмена</button><button type="submit" class="btn btn-primary">Отправить отклик</button></div></form>`);
 }
 
-async function submitApplication(e, pid, rid) { // validates and saves application to IndexedDB
+async function submitApplication(e, pid, rid) { // validates and saves application to сервер
   e.preventDefault();
   const p = projectById(pid),
     r = p && p.roles.find((x) => x.id === rid);

@@ -46,7 +46,7 @@ function renderChatMessages(pid) { // message history
         }).join('') : '<div class="chat-empty">Сообщений пока нет. Напишите первым.</div>';
   box.scrollTop = box.scrollHeight;
 }
-async function sendChat(pid) { // saves the new message to an array and to IndexedDB
+async function sendChat(pid) { // saves the new message to an array and to сервер
   const input = $('chatInput');
   if (!input) return;
   const text = input.value.trim();

@@ -104,7 +104,7 @@ function renderDirectMessages(userId) { // renders message bubbles in DM modal
   box.scrollTop = box.scrollHeight;
 }
 
-async function sendDirect(userId) { // saves new DM to IndexedDB and notifies recipient
+async function sendDirect(userId) { // saves new DM to сервер and notifies recipient
   const input = $('chatInput');
   if (!input) return;
   const text = input.value.trim();

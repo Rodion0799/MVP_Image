@@ -17,7 +17,7 @@ $('peopleCampusFilter').addEventListener('change', (e) => { // campus filter
 });
 function renderPeople() { // renders stats, top interests and list
   const all = instUsers();
-  $('peopleSub').textContent = INSTITUTION + ' · все корпуса';
+  $('peopleSub').textContent = 'все корпуса';
   $('peopleCount').textContent = all.length;
   $('peopleStats').innerHTML = `<div class="stat"><div class="v">${all.length}</div><div class="l">участников в сети</div></div><div class="stat"><div class="v">${all.filter((u) => u.role === 'student').length}</div><div class="l">студентов</div></div><div class="stat"><div class="v">${all.filter((u) => u.role === 'teacher').length}</div><div class="l">преподавателей</div></div><div class="stat"><div class="v">${openRolesCount()}</div><div class="l">открытых ролей</div></div>`;
   const freq = {};

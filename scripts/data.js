@@ -2,7 +2,6 @@
 function exportData() { // downloads all DB data as JSON backup
   const data = {
     exportedAt: new Date().toISOString(),
-    institution: INSTITUTION,
     users,
     projects,
     applications,
@@ -19,15 +18,15 @@ function exportData() { // downloads all DB data as JSON backup
   URL.revokeObjectURL(a.href);
   toast('JSON выгружен');
 }
-function inviteCode() { // generates short base36 hash from institution name
+function inviteCode() { // generates short base36 hash from the platform name
   let h = 0;
-  const s = norm(INSTITUTION);
+  const s = norm('SkillTeam');
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
   return h.toString(36).slice(0, 8);
 }
 function openInvite() { // opens modal with platform invite link
   const link = 'https://skill.team/invite/' + inviteCode();
-  openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>Пригласить людей</h3><div class="modal-sub">Студенты и преподаватели IT.Москва попадут в общую сеть</div></div>
+  openModal(`<div class="modal-head"><button class="modal-close" onclick="closeModal()">&times;</button><h3>Пригласить людей</h3><div class="modal-sub">Участники сети SkillTeam попадут в общую сеть</div></div>
     <div class="modal-body"><div class="field"><label>Ссылка-приглашение</label><div class="invite-row"><input class="input" id="inviteLink" readonly value="${esc(link)}"><button class="btn btn-primary" onclick="copyInvite()">Копировать</button></div><div class="hint">При регистрации человек выбирает корпус.</div></div></div>
     <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal()">Закрыть</button></div>`);
 }
