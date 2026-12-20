@@ -83,7 +83,8 @@ function enterApp() {
   $('authScreen').classList.add('hidden');
   $('app').classList.add('active');
   renderUserPanel();
-  switchTab('people');
+  const hashTab = location.hash.slice(1); // ссылки вида /#projects со страницы 404
+  switchTab(CHANNELS[hashTab] ? hashTab : 'people');
   updateBadge();
   updateNotifBadge();
   updateDbInfo();
