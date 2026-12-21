@@ -7,6 +7,10 @@ function openProfile() { // clones user into draft and fills form
   $('pfAbout').value = profileDraft.about || '';
   $('pfCampus').value = profileDraft.campus || '';
   if (window.syncSelect) syncSelect('pfCampus');
+  const teacher = profileDraft.role === 'teacher';
+  $('pfGroupWrap').classList.toggle('hidden', teacher);
+  $('pfCourseWrap').classList.toggle('hidden', teacher);
+  $('pfSpecialtyWrap').classList.toggle('hidden', teacher);
   renderDraftTags();
   updateDbInfo();
 }
@@ -74,11 +78,11 @@ function updateCompleteness() { // calculates and updates profile progress bar
   const d = profileDraft;
   const checks = [
     d.about,
-    d.specialty,
     (d.skills || []).length,
     (d.interests || []).length,
     (d.achievements || []).length,
   ];
+  if (d.role !== 'teacher') checks.push(d.specialty);
   const pct = Math.round((checks.filter(Boolean).length / checks.length) * 100);
   $('progressPct').textContent = pct + '%';
   $('progressFill').style.width = pct + '%';

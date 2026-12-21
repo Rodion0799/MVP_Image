@@ -10,7 +10,15 @@ function switchAuthTab(t) {
   setGaze(0, false);
 }
 
-
+function syncRoleFields() {
+  const teacher = document.querySelector('input[name="regRole"]:checked').value === 'teacher';
+  $('regGroupWrap').classList.toggle('hidden', teacher);
+  if (teacher) $('regGroup').value = '';
+}
+document.querySelectorAll('input[name="regRole"]').forEach((r) =>
+  r.addEventListener('change', syncRoleFields)
+);
+syncRoleFields();
 
 async function authRequest(path, payload) {
   return apiRequest(path, {
@@ -39,12 +47,13 @@ $('loginForm').addEventListener('submit', async (e) => {
 $('registerForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const role = document.querySelector('input[name="regRole"]:checked').value;
-  const group = $('regGroup').value.trim();
-  if (!GROUPS.includes(group)) {
+  const isTeacher = role === 'teacher';
+  const group = isTeacher ? '' : $('regGroup').value.trim();
+  if (!isTeacher && !GROUPS.includes(group)) {
     toast('Выберите группу из списка');
     return;
   }
-  const info = parseGroup(group);
+  const info = group ? parseGroup(group) : { course: null, specialty: '' };
   try {
     const user = await authRequest('/api/auth/register', {
       name: $('regName').value.trim(),

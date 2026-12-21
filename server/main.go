@@ -431,7 +431,11 @@ func register(w http.ResponseWriter, r *http.Request) {
 	if user["role"] == "" {
 		user["role"] = "student"
 	}
-	if user["course"] == nil || user["course"] == "" {
+	if user["role"] == "teacher" {
+		user["group"] = ""
+		user["course"] = nil
+		user["specialty"] = ""
+	} else if user["course"] == nil || user["course"] == "" {
 		user["course"] = 1
 	}
 	tx, err := db.Begin()
