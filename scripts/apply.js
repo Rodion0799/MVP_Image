@@ -67,41 +67,5 @@ async function submitApplication(e, pid, rid) { // validates and saves applicati
   updateBadge();
   updateDbInfo();
   toast('Отклик отправлен. Автор скоро рассмотрит его');
-  scheduleOwnerReview(a);
   return false;
-}
-
-function scheduleOwnerReview(a) { // simulates auto-review of application by project owner
-  setTimeout(
-    async () => {
-      const app = applications.find((x) => x.id === a.id);
-      if (!app || app.status !== 'pending') return;
-      const p = projectById(app.projectId);
-      if (!p) return;
-      const r = p.roles.find((x) => x.id === app.roleId);
-      if (r && roleFilled(p.id, app.roleId) < r.needed) {
-        app.status = 'accepted';
-        await dbPut('applications', app);
-        await notify(
-          app.applicantId,
-          'accepted',
-          `Ваш отклик на роль «${r.title}» в проекте «${p.title}» принят`,
-          { projectId: p.id }
-        );
-        if (currentUser && currentUser.id === app.applicantId) {
-          toast('Ваш отклик принят! Открыта рабочая область');
-          refreshUI();
-          openWorkspace(p.id);
-        }
-      } else {
-        app.status = 'rejected';
-        await dbPut('applications', app);
-        await notify(app.applicantId, 'rejected', `Отклик на «${r ? r.title : ''}» отклонён: место занято`, {projectId: p.id});
-        if (currentUser && currentUser.id === app.applicantId) {
-          toast('Отклик отклонён');
-          refreshUI();
-        }
-      }
-    }, 4000 + Math.random() * 3000
-  );
 }
