@@ -60,7 +60,7 @@ bun run build
 
 ## Авторизация
 
-`POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/me`. Пароли — bcrypt, сессия — httpOnly cookie, лимит 20 попыток с IP за 10 минут.
+`POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/me`. Пароли — bcrypt, сессия — httpOnly cookie, лимит 20 попыток с IP за 10 минут. Регистрация ограничена 7 аккаунтами — for the duration of the presentation!
 
 ## Данные
 

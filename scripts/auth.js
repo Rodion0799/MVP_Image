@@ -44,7 +44,7 @@ $('loginForm').addEventListener('submit', async (e) => {
   }
 });
 
-$('registerForm').addEventListener('submit', async (e) => {
+$('registerForm').addEventListener('submit', async (e) => { // server enforces the 7 accounts limit — for the duration of the presentation!
   e.preventDefault();
   const role = document.querySelector('input[name="regRole"]:checked').value;
   const isTeacher = role === 'teacher';

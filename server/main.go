@@ -31,6 +31,7 @@ var (
 		"notifications": true, "messages": true,
 	}
 	sessionDays = 30
+	maxAccounts = 7 // for the duration of the presentation!
 	attempts    = struct {
 		sync.Mutex
 		m map[string]*loginAttempt
@@ -408,6 +409,12 @@ func register(w http.ResponseWriter, r *http.Request) {
 	password := str(body, "password")
 	if name == "" || !strings.Contains(email, "@") || len(password) < 4 {
 		fail(w, http.StatusBadRequest, "имя, email и пароль (от 4 символов) обязательны")
+		return
+	}
+	// for the duration of the presentation! — registration is capped at 7 accounts
+	var accountCount int
+	if db.QueryRow(`SELECT COUNT(*) FROM credentials`).Scan(&accountCount) == nil && accountCount >= maxAccounts {
+		fail(w, http.StatusForbidden, "Регистрация закрыта: лимит 7 аккаунтов (for the duration of the presentation!)")
 		return
 	}
 	var exists int
