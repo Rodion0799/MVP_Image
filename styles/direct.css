@@ -7,7 +7,6 @@
   border-radius: 8px;
   cursor: pointer;
   transition: background 0.15s;
-  animation: fadeUp 0.25s ease;
 }
 .dialog-row:hover {
   background: #2e3035;

@@ -314,6 +314,12 @@
   display: block;
   animation: fadeIn 0.2s ease;
 }
+.section.is-entering .person-row,
+.section.is-entering .proj-card,
+.section.is-entering .app-card,
+.section.is-entering .dialog-row {
+  animation: fadeUp 0.25s ease;
+}
 .section-head {
   display: flex;
   align-items: center;
@@ -448,7 +454,6 @@
   border-radius: 8px;
   margin-bottom: 4px;
   transition: background 0.15s;
-  animation: fadeUp 0.25s ease;
 }
 .person-row:hover {
   background: #2e3035;
@@ -500,7 +505,6 @@
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 12px;
-  animation: fadeUp 0.25s ease;
 }
 .proj-top {
   display: flex;
@@ -632,7 +636,6 @@
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 12px;
-  animation: fadeUp 0.25s ease;
 }
 .app-head {
   display: flex;

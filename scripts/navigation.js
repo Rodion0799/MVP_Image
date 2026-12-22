@@ -1,9 +1,23 @@
 // navigation and UI state
 document.querySelectorAll('.channel[data-tab]').forEach((ch) => ch.addEventListener('click', () => switchTab(ch.dataset.tab))); // sidebar tab click listeners
+let enteringTimer = null;
 function switchTab(name) { // switches active tab and renders its content
   activeTab = name;
   document.querySelectorAll('.channel[data-tab]').forEach((c) => c.classList.toggle('active', c.dataset.tab === name));
-  document.querySelectorAll('.section').forEach((s) => s.classList.toggle('active', s.id === 'section-' + name));
+  document.querySelectorAll('.section').forEach((s) => {
+    const active = s.id === 'section-' + name;
+    const wasActive = s.classList.contains('active');
+    s.classList.toggle('active', active);
+    s.classList.remove('is-entering');
+    if (active && !wasActive) {
+      void s.offsetWidth;
+      s.classList.add('is-entering');
+    }
+  });
+  clearTimeout(enteringTimer);
+  enteringTimer = setTimeout(() => {
+    document.querySelectorAll('.section.is-entering').forEach((s) => s.classList.remove('is-entering'));
+  }, 700);
   $('chName').textContent = CHANNELS[name].name;
   $('chTopic').textContent = CHANNELS[name].topic;
   if (name === 'people') renderPeople();
